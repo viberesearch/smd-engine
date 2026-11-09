@@ -13,13 +13,13 @@ from smd_engine.cli import main
 TASK = Path(__file__).resolve().parents[1] / "cases" / "example" / "task"
 
 GOLDEN = {
-    "pack.md": "987e5324ca5672208c48774a9bf7d12ebd89d842acaf0f88182206e90714728b",
-    "pack.html": "0d1ccfe5af3404aff5db31f24db15d19b2f380ea6ac90631033d0c1f83f2fa36",
-    "diff.yaml": "7a519d4438ad4399347dfe1884d2a7e02c3486fc5bbd149b7c2d0c770a478c37",
-    "diff.md": "c76a0cd8763c1915fb484ac7a9d21bf3dffefe47d089a0f34438d222d2235c2d",
-    "diff.html": "0f3fb204b0014ab6daa330a7afc964ea9b57a888449442b852039c21e454f2f7",
-    "agenda.md": "9698e1638c6def5656d8dfb9991e2384e7078e68449aade6d20be53f8175779e",
-    "agenda.yaml": "6814ebe42f2d360d982111fdf8ff98b99f56af8ba33b90eb339a70c97c1af37b",
+    "pack.md": "1a7a82e804325b714e0899a953487e83d2bd9f51962bfcb12883b842a3ed881e",
+    "pack.html": "f5c4e2ab3a303eb6cba7ce019ddd07f99f36a1eb3a3dc472e7640ea86ef0bfda",
+    "diff.yaml": "49fed4970a2323cf75a1cf495e5d587da788c6c9e1a2a3d545dfc90ba9d16afc",
+    "diff.md": "ea2bbf9310af5cc79e92549018af9a21a33e6701af60be700b6260d94f671558",
+    "diff.html": "835a0dd2cfc7c3828c162a3eadde579ecff9de88c9e70e587b13d29479485f02",
+    "agenda.md": "743849d6240b8d934ab3b52d6d37096a5acb0b540052beb013a8edc287e7bdcb",
+    "agenda.yaml": "8f078a35bb15beae95f73e977a75cbc5ea648753afe12d885de48765b422ef37",
 }
 
 

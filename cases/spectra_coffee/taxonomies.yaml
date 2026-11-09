@@ -6,9 +6,9 @@ schema_version: "0.1"
 case: spectra-coffee-fiction
 taxonomies:
   tier:
-    - {id: intent, ru: "замысел собственника", en: "owner intent"}
+    - {id: intent, ru: "замысел", en: "intent"}  # of each position; the owner's is the controlling one
     - {id: model, ru: "модель бизнеса", en: "business model"}
-    - {id: entity, ru: "юрлицо и права", en: "business entity (legal person and registered rights)"}
+    - {id: entity, ru: "юридическое лицо", en: "business entity (legal person: rights, obligations, property)"}
     - {id: product, ru: "продукт", en: "product"}
     - {id: process, ru: "процесс", en: "process"}
     - {id: organisation, ru: "организация", en: "organisation"}

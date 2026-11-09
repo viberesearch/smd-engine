@@ -2,6 +2,16 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.7 - 2026-11-09
+
+The meanings of the six tiers in the examples, a lens and a procedure (the case owner, 9 November 2026). No code change in behaviour; schema 0.3 and every record, pack and ledger of 0.7.6 load as before.
+
+- The tier of an element is the tier of the field of what it stands for, not of its kind. The example packs in `cases/example/deal/` and `cases/example/task/` now put a goal (a position's intent) at tier 1, production, logistics and the cafe counter at tier 5 and the premises lease at tier 3; their answers, replies and the golden render hashes are restamped.
+- Tier 1 is «замысел» / "intent": the intent of every position regarding the business (owner, bank, employees, buyer), the owner's being the controlling one; the owner's control is a tier-3 field. Procedure `stakeholder-ontology` 0.2.0 records the position's intent as a tier-1 `goal` element next to its ontology (new section 3a) and treats every stakeholder ontology as tier-1 content of its position; `positional-construction` 0.2.9 and `docs/method/roles-and-actors.md` follow.
+- `docs/data-model.md`: the taxonomy example uses `intent` and `model` and says that a tier value names a field, not a party.
+- Lens `khaprov-levels` 0.2.2: culture as lived is tier 6, not tier 1; tier 3 is named «юридическое лицо».
+- The example case `spectra_coffee`: `fact-price` (price and margin) is tagged tier 2, business model; tier 1 is labelled «замысел», tier 3 «юридическое лицо»; the board is 1.0.2 and its stories carry the new stamp.
+
 ## 0.7.6 - 2026-11-07
 
 A currency review of the documentation (the case owner, 7 November 2026). No code change in behaviour; schema 0.3 and every record, pack and ledger of 0.7.5 load as before.

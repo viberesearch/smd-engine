@@ -16,7 +16,7 @@
 
 † - термин программы «Третья ступень», не классической методологии (список ниже, в разделе «Слова программы»).
 
-Версия 0.7.6 (`pyproject.toml`), схема 0.3. Python 3.14. Программа предлагает и проверяет; решает человек, подписями, у каждой из которых названа функция.
+Версия 0.7.7 (`pyproject.toml`), схема 0.3. Python 3.14. Программа предлагает и проверяет; решает человек, подписями, у каждой из которых названа функция.
 
 ## Установка
 
@@ -127,7 +127,7 @@ uv run smd frames cases/example_ru/pekarni-c2.board.yaml -o out/frames.html
 Движок запускается без локальной копии, с закреплённой версией, например в CI:
 
 ```bash
-uvx --from git+https://github.com/viberesearch/smd-engine@v0.7.6 smd validate . --sources sources.yaml --strict
+uvx --from git+https://github.com/viberesearch/smd-engine@v0.7.7 smd validate . --sources sources.yaml --strict
 ```
 
 Порождённые рисунки (`smd publish`) - результат сборки, их не коммитят. Записи старой схемы переводят командой `smd migrate`.

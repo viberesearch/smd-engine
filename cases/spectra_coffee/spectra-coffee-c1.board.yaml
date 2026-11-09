@@ -2,8 +2,11 @@
 # и банк выдуманы. Цифры меню, ролей и контрольных точек взяты из публичной
 # демонстрационной спецификации (источник s-spec), которая сама описывает вымышленное
 # предприятие; всё остальное придумано и помечено lineage: [fictional], voice: ai.
-# Доски собраны по шести уровням OST (замысел, модель, юрлицо и права, продукт,
-# процесс, организация): теги tier. Уровни L0-L5 спецификации не те же самые: см. README.md.
+# Доски собраны по шести уровням OST (замысел, модель, юридическое лицо, продукт,
+# процесс, организация): теги tier. Слои L0-L5 спецификации не те же самые: см. README.md.
+# Уровень записи — уровень поля её параметра: цена и маржа (fact-price) — модель бизнеса
+# (правка 1.0.1, 09.11.2026; было «продукт»). Правка 1.0.2: уровень 3 называется
+# «юридическое лицо» (было «юрлицо и права»).
 record: board_set
 schema_version: "0.3"
 id: spectra-coffee-c1
@@ -110,7 +113,7 @@ elements:
   - {id: fact-spec, short: "6 позиций меню, 5 точек, 14 аллергенов", board: s, half: small, kind: fact, label: "спецификация описывает 6 позиций меню, 5 критических контрольных точек и 14 аллергенов ЕС",
      seen_from: p-broker, epistemic: checked, tags: {tier: [product]}, cites: [s-spec], lineage: [fictional], voice: ai}
   - {id: fact-price, short: "капучино 4,20 евро, маржа 82,9 %", board: s, half: small, kind: fact, label: "капучино стоит 4,20 евро, маржа по ингредиентам 82,9 %, затраты на труд не входят",
-     seen_from: p-broker, epistemic: checked, tags: {tier: [product]}, cites: [s-spec], lineage: [fictional], voice: ai}
+     seen_from: p-broker, epistemic: checked, tags: {tier: [model]}, cites: [s-spec], lineage: [fictional], voice: ai}
   - {id: fact-revenue, board: s, half: small, kind: fact, label: "основатель оценивает выручку 2025 года в 0,95 млн евро",
      seen_from: p-founder, epistemic: unverified, tags: {tier: [model]}, cites: ["s-talk#t=00:12:00"], lineage: [fictional], voice: ai}
   - {id: fact-dialin-share, board: s, half: small, kind: fact, label: "основатель сам настраивает помол в 5 из 7 утренних смен",
@@ -275,7 +278,7 @@ signoffs:
   - {function: accept_result, target: H4, by: group, cycle: 1, date: "2026-10-31",
      note: "вымышленная подпись: отчёт о запуске второго кафе сверен со спецификацией"}
 state:
-  version: "1.0"
+  version: "1.0.2"
   difficulty: "карта первая; порядок настройки помола держится на основателе"
   accepted: ["H4 подтверждена вымышленной подписью"]
   open: ["K1", "K2", "H1", "H2", "H3", "H5"]

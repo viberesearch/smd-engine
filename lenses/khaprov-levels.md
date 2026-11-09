@@ -1,7 +1,7 @@
 ---
 id: khaprov-levels
 title: Seven levels of management complexity and three kinds of complexity
-version: 0.2.0
+version: 0.2.2
 source: "Khaprov, expert lecture on the entrepreneur as organizer of complexity, program day 4, read through a local digest of the automatic transcript and the Q&A file (digest sections 1, 2.1-2.3, 2.5, 4, Q&A 1-2 and 10; the digest is not in the repo); Khaprov in the text below means that lecture"
 route: smd
 offered_by: [positional-construction, functional-plan]
@@ -66,14 +66,14 @@ Systems of systems (the third block of the lecture): at the technological order 
 
 ## Diagonal: the seven levels and the six tiers of a business (AI draft)
 
-**AI draft**, from a working session of 29.10.2026; not Khaprov's and not yet accepted by the methodologist. Khaprov gives no tiers of a business. The six tiers are the case group's scheme of a business (OST): 1 замысел (intent), 2 модель бизнеса (business model), 3 юрлицо и права (legal entity and rights), 4 продукт (product), 5 процесс (process), 6 организация (organisation). The diagonal says at which level of complexity a change of each tier is decided. It is the engine's reading **(own extrapolation)**.
+**AI draft**, from a working session of 29.10.2026; not Khaprov's and not yet accepted by the methodologist. Khaprov gives no tiers of a business. The six tiers are the case group's scheme of a business (OST): 1 замысел (intent of each position regarding the business; the owner's is the controlling one), 2 модель бизнеса (business model), 3 юридическое лицо (business entity: rights, obligations, property), 4 продукт (product), 5 процесс (process), 6 организация (organisation). The diagonal says at which level of complexity a change of each tier is decided. It is the engine's reading **(own extrapolation)**.
 
 | Level | Tier of a business | Where it goes in a record |
 |---|---|---|
 | 7 ontology | none: there is no seventh tier. Ontology is the frame of tier 1, recorded as an ontology record | the `ontology` record of the case (`object`, `valid_for`, `lives_in`, `tempos`, `horizon`, `covers`; lens `khaprov-ontology`) |
-| 6 culture, axiology | 1 замысел | an element tagged with tier 1 when the case has a tier taxonomy, `pace` in years |
-| 5 politics | 2 модель бизнеса, 3 юрлицо и права | as above, tiers 2 and 3 |
-| 4 strategy | 2 модель бизнеса, 3 юрлицо и права | as above, tiers 2 and 3 |
+| 6 culture, axiology | 1 замысел: the stated purpose and values of each position regarding the business. Culture as lived is tier 6 организация, not tier 1 (case owner 09.11.2026) | an element tagged with tier 1 when the case has a tier taxonomy, `pace` in years; a record of culture as lived is tagged tier 6 |
+| 5 politics | 2 модель бизнеса, 3 юридическое лицо | as above, tiers 2 and 3 |
+| 4 strategy | 2 модель бизнеса, 3 юридическое лицо | as above, tiers 2 and 3 |
 | 3 programs | 4 продукт | as above, tier 4 |
 | 2 projects | 5 процесс | as above, tier 5 |
 | 1 objects | 5 процесс, 6 организация | as above, tiers 5 and 6 |
@@ -92,7 +92,7 @@ Pace falls as the level rises: what is decided at a higher level changes more sl
 8. If the problem sits at the level of a previous decision that cannot be repaired lower down, what is that decision and who made it?
 9. Does this case have a whole that spans several systems? What is that whole, and who in the existing systems (finance, state, suppliers, customers) supports it? List them as places for others, not as parties already agreed.
 10. Is the entrepreneurial function (working outside certainty, deciding at the top level) held by someone, and is it distinct from the manager's position in the case?
-11. On the diagonal (AI draft): which tier of the business does this change touch, and at which level is it being decided? Is that the level the diagonal gives for the tier? A business model or rights question (tiers 2-3) settled as a project or an object is decided too low; an intent question (tier 1) needs culture, and the ontology record that frames it.
+11. On the diagonal (AI draft): which tier of the business does this change touch, and at which level is it being decided? Is that the level the diagonal gives for the tier? A business model or rights question (tiers 2-3) settled as a project or an object is decided too low; an intent question (tier 1) is decided at the level of culture and axiology, as the stated purpose and values of a position, and needs the ontology record that frames it. Culture as lived in the business is a tier-6 question, not a tier-1 one.
 12. Pace on the diagonal (AI draft): how many years does each tier on the boards take to change? Does the period grow with the level, as the diagonal expects? Where a higher tier is expected to change faster than a lower one, or a tier the ontology covers changes within the ontology's horizon, what does the group take as the reason?
 
 ## Output slots

@@ -33,14 +33,14 @@ uv run smd story check cases/spectra_coffee/bank.story.yaml --boards cases/spect
 
 ## How the six tiers and the public specification fit
 
-The six tiers of the OST ontology (owner intent, business model, business entity and rights, product, process, organisation) and the levels L0-L5 of the public specification are **not the same axis**. The levels are the order in which one shop's specification is derived, from the customer experience it must create (L0) down to sourcing (L5). The tiers decompose a firm for a transfer. The levels map to tiers many to many:
+The six tiers of the OST ontology (intent, business model, business entity, product, process, organisation) and the levels L0-L5 of the public specification are **not the same axis**. The levels are the order in which one shop's specification is derived, from the customer experience it must create (L0) down to sourcing (L5). The tiers decompose a firm for a transfer. The levels map to tiers many to many:
 
 | Tier | What the specification has | What this case adds |
 |---|---|---|
-| 1 owner intent | nothing. The mission and values in the identity file are the shop's declared mission, not the owner's programme | the goal `goal-handover`, the founder's red line, the shareable ontology `O1` |
-| 2 business model | L0 (target cohort, desired perception), prices and margins of L3 | `m-model`, an unchecked revenue estimate |
-| 3 entity and rights | nothing about the legal person. Supplier and sourcing requirements (L4, L5) touch contracts | trademark held by the founder, lease with a change-of-control consent, the buyer and the bank |
-| 4 product | L3 product specifications (6 items, cost, price) | `fn-shot`, `fact-spec`, `fact-price` |
+| 1 intent (of each position; here the founder's, the controlling one) | nothing. The mission and values in the identity file are the shop's declared mission, not the owner's programme | the goal `goal-handover`, the founder's red line, the shareable ontology `O1` |
+| 2 business model | L0 (target cohort, desired perception), prices and margins of L3 | `m-model`, an unchecked revenue estimate, `fact-price` |
+| 3 business entity | nothing about the legal person. Supplier and sourcing requirements (L4, L5) touch contracts | trademark held by the founder, lease with a change-of-control consent, the buyer and the bank |
+| 4 product | L3 product specifications (6 items; their cost and price are tier 2) | `fn-shot`, `fact-spec` |
 | 5 process | L2 process contracts (quality control, opening and closing, maintenance, HACCP, allergens). L1 signal requirements spread over tiers 2 and 5 | `fn-dialin`, `fn-journal`, `nb-qual`, `sig-august` |
 | 6 organisation | the roles (barista, shift lead, manager) | the head barista, the place of the manager, staff, `fn-train` |
 

@@ -3,7 +3,7 @@ schema_version: "0.1"
 pack:
   id: bakery-sale
   version: "1"
-  sha256: "ff3f0133dbf3596c26d05a9410a0d5febfcddcedec79af7fbf48bbadc5598f5f"
+  sha256: "8570e3264d60531c105b77956e865e794cb373fefb153186bd3fa786edacc2cb"
   annex: {position: buyer, sha256: "35b25dc48f138d648d4c999e154411c02aae7c7a20d84cb7078d9d9f60e89375"}
 member: boris
 date: "2026-11-03"

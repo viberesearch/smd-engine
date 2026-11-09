@@ -218,9 +218,11 @@ schema_version: "0.1"
 case: spectra-coffee-fiction
 taxonomies:
   tier:
-    - {id: t1, ru: "владелец и семья", en: "owner and family"}
-    - {id: t2, ru: "сотрудники", en: "employees"}
+    - {id: intent, ru: "замысел", en: "intent"}
+    - {id: model, ru: "модель бизнеса", en: "business model"}
 ```
+
+A tier value names a field of the business, not a party: tier 1 «замысел» / "intent" holds the intent of a position regarding the business (owner, bank, employees, buyer), and the tier of a record or line is the tier of the field of its parameter, whoever wrote it (`cases/spectra_coffee/taxonomies.yaml` has all six).
 
 `smd validate --taxonomies <file>` checks every `tags` value and every cell of a column bound by `detail.keys` against the file: an unknown taxonomy or value is an error naming the item and the value. In a bound cell, values are separated by `;` and spaces around them are trimmed; an empty cell is allowed. Without the file, a record that uses `tags` or `detail.keys` gets one warning. `smd publish --taxonomies <file>` validates with it; `smd pack --taxonomies <file>` carries it in the pack.
 

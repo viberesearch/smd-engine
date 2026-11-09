@@ -41,10 +41,14 @@ ontology:
       definition: the written conditions a batch of dough must meet before it leaves the plant
       source: s2
   elements:
-    - {id: goal-shared, label: shared production for independent bakeries, tier: 2, kind: goal}
+    # tier = the tier of the field of what an element stands for, not of its kind:
+    # a goal is a position's intent (tier 1), a position's control is a tier-3
+    # field, an activity is a process (tier 5), a quality standard a
+    # specification (tier 4), a lease a tier-3 obligation; a gap has no tier.
+    - {id: goal-shared, label: shared production for independent bakeries, tier: 1, kind: goal}
     - {id: p-organiser, label: organiser of shared production, tier: 3, kind: position}
-    - {id: fn-dough, label: dough production, tier: 4, kind: function}
-    - {id: fn-logistics, label: night logistics, tier: 4, kind: function}
+    - {id: fn-dough, label: dough production, tier: 5, kind: function}
+    - {id: fn-logistics, label: night logistics, tier: 5, kind: function}
     - {id: fn-quality, label: quality standard, tier: 4, kind: function}
     - {id: place-mills, label: regional mills, tier: 5, kind: place_for_others}
     - {id: gap-payer, label: who pays for the shared plant, kind: gap}

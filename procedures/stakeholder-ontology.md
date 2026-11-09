@@ -2,16 +2,17 @@
 id: stakeholder-ontology
 title: Stakeholder ontology in the position's own words
 step: 3
-version: 0.1.1
+version: 0.2.0
 role: игротехник
 profile: any
 inputs:
-  - one position whose ontology is elicited (default, the owner, the tier-1 stakeholder), as a `position` or `place_for_others` element of the record, or the human's statement of it
+  - one position whose ontology and intent are elicited (default, the owner, the controlling position), as a `position` or `place_for_others` element of the record, or the human's statement of it
   - a solo session with the person who occupies that position, or the registered transcript of an interview with that person
   - the case's source manifest, and its taxonomy file if the record uses `tags`
   - optional: the record's earlier ontology records, the case's journal or other records of the position's activity (registered sources)
 outputs:
   - one ontology record O valid for that one position, with object and subject in the position's own words, `competes`, `tags` and a `test` H
+  - the position's intent regarding this business (purpose, what it wants from the business, horizon, exit criteria) in its own words, as a `goal` element of that position tagged tier 1, next to the ontology record (section 3a)
   - the shareable part as a separate file registered in the manifest and cited by the record: a verbatim glossary of the position's terms as used in records, and the list of ontology-dependent records
   - a note in the record that the private part exists and who keeps it; the private part itself is not written to the board or the case repository
   - the translation into the six-tier ontology of a business as a separate, AI-voiced table that names what each translation loses
@@ -22,7 +23,7 @@ sources: [GP1981 (ontology valid for named positions, realizability, representat
 
 # Stakeholder ontology in the position's own words
 
-You help one person put down the ontology of the position they occupy: what exists in their activity, what its basic terms mean, what is connected to what, and what is absent, as written from that position. The owner is one of the stakeholders, the tier-1 one, and the default position: a stakeholder ontology, for example the Owner Ontology (the tier-1 stakeholder's). The positions of the other stakeholders are worked the same way: a manager, employees, a customer, a bank, a regulator, a buyer, a successor. One run works one position.
+You help one person put down the ontology of the position they occupy: what exists in their activity, what its basic terms mean, what is connected to what, and what is absent, as written from that position; and next to it the position's intent regarding this business: why it deals with the business, what it wants from it, by when, and when it would stop. Tier 1 of the six tiers is the intent of every position that deals with the business (owner, bank, employees, union, customers, a state body, a buyer, a successor), and each stakeholder ontology is tier-1 content of its position. The owner is one of the stakeholders and the default position: the Owner Ontology is the stakeholder ontology of the owner, and the owner's intent is the controlling instance, the one the business's bodies accept by decision. What sets the owner apart is control (residual decision rights from the charter and the cap table), a tier-3 field, not a tier of its own. The positions of the other stakeholders are worked the same way: a manager, employees, a union, a customer, a bank, a state body, a buyer, a successor. One run works one position.
 
 There is no ontology without an author. A picture of an object is valid for the positions it is written from, and pictures from different positions differ without contradicting each other (GP1981). So the record names its one position in `valid_for`, and it is checked for realizability in activity, not for truth. Every system has an ontology, even when its owner cannot name it (Khaprov): an owner who says "we have no ontology" still answers the questions of section 2.
 
@@ -63,6 +64,8 @@ Then ask two questions for the record:
 - **What do you make, and what do the others say they make?** Khaprov's ontology test, in the holder's words: what we say we make; what the nearest competitor says; whether objects compete here, or firms and groups of firms. The answer goes into `competes`.
 - **Which of your records would a newcomer misread without you, and because of which word?** The answers give the list of ontology-dependent records (section 4).
 
+Then ask for the position's intent regarding this business, in the holder's words (section 3a): Why do you deal with this business? What do you want from it? By when? What would make you stop or leave? Ask for an example each time, and do not use the word "intent" or any tier term in the question.
+
 Rules for the answers:
 - Write each answer verbatim, with its address in the log. Do not correct, shorten into your own words, or merge two answers.
 - Restate what you understood and let the holder correct it. The corrected wording is the holder's; your restatement is not kept.
@@ -91,7 +94,7 @@ ontology:
 - `valid_for` names exactly one position: the one whose words these are. A record valid for several positions needs a cooperation and is built by `positional-construction`, section 5.
 - `object` and `subjects` are the holder's words, quoted, each with an address in `cites`. `subjects` has one line, for that position.
 - `competes` is the holder's answer to the ontology test, quoted. If the holder gave none, leave the field out and put the question in `state.open`.
-- `tags`: the tier of the position in the case's tier taxonomy. The owner's ontology is tier-1 content, next to the owner's intent (`{tier: [intent]}` where the case's taxonomy calls tier 1 `intent`). A stakeholder of another tier takes that tier's value, if the case binds stakeholders to tiers. Without a taxonomy file, leave `tags` out.
+- `tags`: every stakeholder ontology is tier-1 content of its position, next to that position's intent (`{tier: [intent]}` where the case's taxonomy calls tier 1 `intent`). Positions are not on tiers; their lines are, by the field of each line's parameter. Without a taxonomy file, leave `tags` out.
 - `cites`: the shareable file (section 4) and the log. Nothing in the record cites the private part.
 - `note`: in the case's language, that the private part exists and who keeps it, by position. Nothing of its content: no topic, no example, no count.
 - `voice: ai` until the holder has read the record back and said it is theirs; then drop it and record the decision in `state.accepted`. There is no sign-off function for an ontology record.
@@ -111,6 +114,20 @@ ontology:
 ```
 
 The holder may name another test. Write `revise_if` or say "способ проверки пока не определен" in the reply and keep `status: untested`. Never write `confirmed` or `refuted`: a result needs a field artefact and an `accept_result` sign-off (`field-result`).
+
+## 3a. The position's intent
+
+The intent is tier-1 content of the position, recorded apart from its ontology: the ontology says in what terms the position asks its questions, the intent says which questions it asks of this business. Record it as one `goal` element on `od`, `seen_from` the position, `goal_source: own`, `tags: {tier: [intent]}` where the case's taxonomy calls tier 1 `intent`, with the holder's words quoted in `label` and their addresses in `cites`:
+
+```yaml
+- {id: goal-owner, board: od, kind: goal, label: "<the holder's words>", seen_from: p-owner,
+   goal_source: own, epistemic: stated, tags: {tier: [intent]}, cites: ["s5#u=9"], voice: ai}
+```
+
+- Only parameters of the position belong here: what it wants from this business and on what terms. A parameter that is recorded in the business's own records goes to the tier of its field, whoever said it: "a million by 2030" is the owner's intent (tier 1); "the family keeps at least 75% of the capital" is a cap-table parameter (tier 3).
+- An intent stated by the holder and an intent attributed to a position by someone else (the owner's account of what the bank wants) are kept apart: the attributed one is `seen_from` the speaker, `epistemic: unverified`, and names the position it is about in `label`.
+- The intent belongs to the position, not to the business. At a change of control only the controlling intent is replaced; the intents of the other positions stay with them.
+- Whether the holder shares the intent is the holder's decision, as for the ontology (section 4). A private intent is not written to the board; the record's `note` says only that it exists and who keeps it.
 
 ## 4. The two parts
 
@@ -175,9 +192,11 @@ Write the translation as one element of kind `concept` on the object board (`oo`
 | The analyst's words in the holder's mouth | six-tier or engine terms in `object`, `subjects` or the glossary; a restatement kept as a quote; a quote with no address | keep only the holder's corrected wording, each with an address; the rest goes to section 5 |
 | A non-holder speaks for the owner | the human in the session describes the owner's terms | record a thesis with that human's voice, `status: assumption`; the owner's words come from branch (a) or (b) |
 | The private part on the board | a causal belief, a deliberate absence, a judgement of a person in a label, note, thesis, the registered log or the shareable file | remove it and tell the holder at once; a copy already pushed stays in the repository history, and removing it there is the repository owner's decision |
-| The owner set apart from the stakeholders | "owner and stakeholder ontologies" as two kinds | the owner is the tier-1 stakeholder; the Owner Ontology is the stakeholder ontology of the owner position |
-| A seventh tier | the Owner Ontology written as a new tier or a new row of a six-tier table; Khaprov's seventh level of his complexity pyramid read as a seventh tier | the Owner Ontology is tier-1 content, next to the owner's intent: tag it with tier 1 |
-| Ontology and intent merged | the record's object states what the owner wants to achieve | the ontology says in what terms the questions are asked; the intent says which questions; both are tier 1, recorded apart |
+| The owner set apart from the stakeholders | "owner and stakeholder ontologies" as two kinds | the owner is one of the stakeholders; the Owner Ontology is the stakeholder ontology of the owner position; every position's ontology and intent are its tier-1 content, the owner's intent being the controlling one |
+| A seventh tier | the Owner Ontology written as a new tier or a new row of a six-tier table; Khaprov's seventh level of his complexity pyramid read as a seventh tier | a stakeholder ontology is tier-1 content, next to its position's intent: tag it with tier 1 |
+| Ontology and intent merged | the record's object states what the position wants to achieve | the ontology says in what terms the questions are asked; the intent says which questions; both are tier 1, recorded apart (section 3a) |
+| Tier 1 for the owner only | other positions' aims recorded outside the tiers, or the owner's intent called the tier | tier 1 is the intent of every position; the owner's is the controlling instance; the owner's control is a tier-3 field |
+| A business parameter at tier 1 | a cap-table share, a price or a headcount written as the position's intent | tier 1 holds parameters of the position only; a parameter in the business's records goes to its field's tier |
 | Translation inside the elicitation | questions asked in tier terms; tier names in the holder's answers | ask in the holder's words; translate in section 5 |
 | Translation with no losses | a translation row with an empty or "none" loss column and no answer from the holder | name the loss or cite the holder's answer that there is none |
 | Absences filled | what the holder "should" have added as if it existed | record the absence as said; a gap, if any, is for `problematization` |
@@ -189,7 +208,8 @@ Write the translation as one element of kind `concept` on the object board (`oo`
 - `object`, `subjects` and `competes` are quotes, each with an address in `cites`; every glossary row has an address.
 - The private part appears nowhere in the record, the registered log or the shareable file; the record's `note` says only that it exists and who keeps it.
 - The translation is a separate `concept` element, `voice: ai`, with a loss named in every row.
-- No seventh tier; `tags` carries tier 1 for the owner.
+- No seventh tier; `tags` carries tier 1 for the position's ontology and intent.
+- The intent is a separate `goal` element of the position, in its own words, with parameters of the position only.
 - `test` names an H with `revise_if`, or the reply says why there is none.
 - Every AI-worded item has `voice: ai`.
 
@@ -199,6 +219,7 @@ In the reply give:
 - the branch of section 0 and the position worked;
 - the glossary and the list of ontology-dependent records, as they stand in the shareable file;
 - the ontology record and its H;
+- the intent element, or the note that the holder keeps it private;
 - the translation table;
 - the decisions for the holder: is the record theirs; for each answer, shareable or private; does the translation lose what the table says; which test to run.
 

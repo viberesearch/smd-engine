@@ -1,7 +1,7 @@
 # Invented answers of Cy.
 record: task_answers
 schema_version: "0.1"
-pack: {id: bakeries-first-service, version: "1", sha256: 5a05efaca298804a5f75c55660df226bec5f24e0d09000a37324785bef0373b8}
+pack: {id: bakeries-first-service, version: "1", sha256: 5c7b11b1b3ead83dc821dfee6b3277d13ba62aaeac6699f83a4892fdea67ccb5}
 member: cy
 date: "2026-01-22"
 drafted_by: self

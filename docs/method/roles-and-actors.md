@@ -45,7 +45,7 @@ An AI agent is an actor like a fund or a bank: it goes in the `fillers` of the r
 
 ## A role with structure
 
-When one role has inner structure, the board shows one element with a `short` label, and its `detail` table holds the structure. Example: stakeholders on each of the six tiers of OST (Organizational Schema Theory), from the owner's intent to the organisation. In English the six are tiers and L0–L5 are the levels of the OST projection cascade; in Russian records «уровень» means a tier only.
+When one role has inner structure, the board shows one element with a `short` label, and its `detail` table holds the structure. Example: stakeholders on each of the six tiers of OST (Organizational Schema Theory), from intent to the organisation. In English the six are tiers and L0–L5 are the levels of the OST projection cascade; in Russian records «уровень» means a tier only.
 - Columns of that table: tier, stakeholder, `fillers`, example of a line, data to check it by.
 - The table appears in the frames panel on click, in the HTML tables and in the Markdown digest. It is never drawn on the board.
 - Split the role into separate board elements only when the session works each part on its own.

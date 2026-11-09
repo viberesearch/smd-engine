@@ -62,11 +62,15 @@ ontology:
       source: s1
       audience: [seller]
   elements:
-    - {id: goal-sale, label: sale of the bakery, tier: 2, kind: goal}
+    # tier = the tier of the field of what an element stands for, not of its kind:
+    # a goal is a position's intent (tier 1), a position's control is a tier-3
+    # field, an activity is a process (tier 5), a quality standard a
+    # specification (tier 4), a lease a tier-3 obligation; a gap has no tier.
+    - {id: goal-sale, label: sale of the bakery, tier: 1, kind: goal}
     - {id: p-owner, label: owner, tier: 3, kind: position}
-    - {id: fn-bread, label: bread production, tier: 4, kind: function}
-    - {id: fn-cafe, label: cafe counter, tier: 4, kind: function}
-    - {id: place-lease, label: premises lease, tier: 5, kind: place_for_others}
+    - {id: fn-bread, label: bread production, tier: 5, kind: function}
+    - {id: fn-cafe, label: cafe counter, tier: 5, kind: function}
+    - {id: place-lease, label: premises lease, tier: 3, kind: place_for_others}
     - {id: gap-successor, label: who runs the bakery after the owner, kind: gap}
   relations:
     - {from: goal-sale, to: p-owner, kind: intent of}
