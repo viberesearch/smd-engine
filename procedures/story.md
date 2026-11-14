@@ -15,7 +15,7 @@ outputs:
   - the result of `smd story check` on it, 0 errors
   - a list of the places where the board has no typed link, for the group
 next: qualification-pass
-sources: [ONT §4.2 (journal projection, the query is the intent), research note math_flows_stories 01.11.2026 §3 and critique_q23, Minto (SCQA), Klein 2007 (premortem), Wack 1985 (scenarios)]
+sources: [ONT §4.2 (journal projection, the query is the intent), Minto (SCQA), Klein 2007 (premortem), Wack 1985 (scenarios)]
 ---
 
 # A checked story over a business map, for one audience

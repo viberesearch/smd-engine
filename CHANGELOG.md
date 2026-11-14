@@ -2,6 +2,13 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.10 - 2026-11-14
+
+Two leftovers of case material are removed from public text. No code change in behaviour; schema 0.3 and every record, pack and ledger of 0.7.9 load as before.
+
+- `procedures/story.md`: the `sources` list no longer names two private research notes that a public reader cannot open; the rule it cites is stated in the procedure and in `docs/stories.md`.
+- `docs/stages.md`: the dates of a pilot case's runs are removed; the rows say what was run and with what result.
+
 ## 0.7.9 - 2026-11-14
 
 The changelog entries, procedures, docs, code comments and tests no longer cite the case's private decision log: no line references into it, no gate codes and no dated decisions of the case owner. Each statement says the rule in words, and a procedure's sources name the public document that holds the rule. The public export scan now refuses such citations. No code change in behaviour; schema 0.3 and every record, pack and ledger of 0.7.8 load as before.
