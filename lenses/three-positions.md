@@ -54,7 +54,7 @@ The validator reads the slots [ANALYSIS]: an object-board element seen from a po
 
 ## Limits
 
-- `reflected_from` must be an element of kind `position` or, where the profile has that kind (`classic-two-boards`, `management-four-boards`), `reflexive_position` (gate Г5а Б). The lens writes the reflexive position as a `position` with `stance: reflexive`, which every profile takes.
+- `reflected_from` must be an element of kind `position` or, where the profile has that kind (`classic-two-boards`, `management-four-boards`), `reflexive_position`. The lens writes the reflexive position as a `position` with `stance: reflexive`, which every profile takes.
 - The record has no field for the language of the external position; `label_note` keeps it as text [ANALYSIS].
 - The sequence "breakdown, reflexive, external" is G.P.'s order for one exit. The lens does not check that the three positions were taken in that order within a session; only the record's fields are checked.
 - Paragraph numbers follow the gtmarket pages of the 2003 хрестоматия; the т. 4 and т. 5 pages are the book pages.

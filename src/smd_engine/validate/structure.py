@@ -25,7 +25,8 @@ SUBJECT_OBJECT = re.compile(
     r"\b(мы должны|нам нужно|нам надо|наша задача|мы будем|we must|we need to|our task)\b",
     re.IGNORECASE,
 )
-# Fields of gates Ш9-Ш10 and the kind that takes them, by id: `position` as
+# Fields from G.P.'s «Программа действий» and the kind that takes them, by id:
+# `position` as
 # everywhere, `goal` as the kind of the hint goal-without-breakdown
 # (profile.HINT_KINDS). `stance` goes to the kinds a profile flags `stance`,
 # `vsm_system` to those it flags `vsm`, `of_whole` and `written` to those it
@@ -35,9 +36,9 @@ KIND_FIELDS = {
     "arises_from": ("goal", "goals"),
     "goal_source": ("goal", "goals"),
     "assigned_by": ("goal", "goals"),
-    # Beer layer of management-four-boards (gate Бир3 В): the kind the hint
+    # Beer layer of management-four-boards: the kind the hint
     # line-without-recovery registers (validate/management.py)
-    # (or any element with `red_line: true`, gate ИИ1 Б). The hint reads any
+    # (or any element with `red_line: true`). The hint reads any
     # red line, on every profile (robustness rule R6).
     "threshold": ("algedonic_channel", "algedonic channels"),
     "recovery_time": ("algedonic_channel", "algedonic channels"),
@@ -102,7 +103,7 @@ def _element_findings(ctx: Ctx, el: dict[str, Any], out: list[Finding]) -> None:
             out.append(Finding("error", eid, f"'{field}' is only for gaps"))
     for field, (only, name) in KIND_FIELDS.items():
         # a red line's value, a threshold or yes/no, is its `threshold` on any
-        # element (gate ИИ1 Б, the case owner 26.10), and its `recovery_time`
+        # element (the case owner's decision), and its `recovery_time`
         # too (robustness rule R6: the hint line-without-recovery asks for it)
         if field in RED_LINE_FIELDS and el.get("red_line") is True:
             continue
@@ -138,7 +139,7 @@ def _element_findings(ctx: Ctx, el: dict[str, Any], out: list[Finding]) -> None:
                 ),
             )
         )
-    # `written` (gate Г5б Б) is gated as `of_whole` is: by the kind's flag.
+    # `written` is gated as `of_whole` is: by the kind's flag.
     whole = profile.kinds_where("of_whole")
     for field in ("of_whole", "written"):
         if field in el and kind not in whole:
@@ -183,7 +184,7 @@ def _element_findings(ctx: Ctx, el: dict[str, Any], out: list[Finding]) -> None:
                 f"'red_line' is not for {profile.kind_label(kind, 'en')}",
             )
         )
-    # `ai` (gate ИИ1 Б) goes where `fillers` goes, and on functions; a gap
+    # `ai` goes where `fillers` goes, and on functions; a gap
     # takes it only as a missing role (`of: position`).
     if "ai" in el and (
         kind not in roles | {"function"}
@@ -322,7 +323,7 @@ def check_record_boards(ctx: Ctx) -> list[Finding]:
 
 
 def _goal_findings(ctx: Ctx, el: dict[str, Any], out: list[Finding]) -> None:
-    """The links of a goal: what it arises from, who assigned it (gate Ш9)."""
+    """The links of a goal: what it arises from, who assigned it."""
     eid = el["id"]
     for ref in el.get("arises_from", []):
         if ref in ctx.theses:

@@ -1,5 +1,5 @@
 """Graph signatures and procedure self-checks moved into the validator
-(method review 31.10.2026, gates Ф В and У В): validate/graph.py,
+(method review 31.10.2026): validate/graph.py,
 validate/tract.py, the ontology hints, board-dense and the procedure each
 hint points to."""
 

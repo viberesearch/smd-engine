@@ -330,14 +330,14 @@ class _Index:
         boards = [
             [
                 anchor(x["id"]),
-                # the template by its label (gate Г7б Б); an unknown one as recorded
+                # the template by its label; an unknown one as recorded
                 e(
                     template.label[self.lang]
                     if (template := profile.template(x["template"]))
                     else x["template"]
                 ),
                 # the board by its own label: the column before names the
-                # template (gate Г8г Б)
+                # template
                 e(x["label"]),
                 refs([x.get("seen_from")]),
                 refs([x.get("unfolds")]),

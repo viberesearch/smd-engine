@@ -145,15 +145,15 @@
         "pace": {"type": "number", "exclusiveMinimum": 0, "description": "years: the characteristic period of change of what the element stands for, e.g. a tier or a technology (Khaprov, podcast 28.10.2026)"},
         "vsm_system": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "integer", "minimum": 1, "maximum": 5}, "description": "kinds the profile flags vsm only (posts and positions of management-four-boards): the systems 1-5 of Beer's viable system model the place or position fills, one or several (BEER1972, Гл. 9-15)"},
         "of_whole": {"type": "boolean", "description": "kinds the profile flags of_whole only (models of management-four-boards): true when the model is the firm's model of itself and its environment, the model Beer's system 4 keeps (BEER1972, Гл. 13)"},
-        "written": {"type": "boolean", "description": "kinds the profile flags of_whole only (models of management-four-boards): true when the model is written down and kept apart from the people who hold it, so that it stays when a holder leaves; a model of the whole with written: true gets no hint model-of-whole-one-filler (gate Г5б Б)"},
-        "threshold": {"type": "string", "minLength": 1, "description": "algedonic channels, and any element with red_line: true (gate ИИ1 Б): the limit of the index past which the channel signals, e.g. a stakeholder's red line (BEER1972, Гл. 17), or the red line's value, a threshold or yes/no that data check"},
+        "written": {"type": "boolean", "description": "kinds the profile flags of_whole only (models of management-four-boards): true when the model is written down and kept apart from the people who hold it, so that it stays when a holder leaves; a model of the whole with written: true gets no hint model-of-whole-one-filler"},
+        "threshold": {"type": "string", "minLength": 1, "description": "algedonic channels, and any element with red_line: true: the limit of the index past which the channel signals, e.g. a stakeholder's red line (BEER1972, Гл. 17), or the red line's value, a threshold or yes/no that data check"},
         "recovery_time": {"type": "number", "exclusiveMinimum": 0, "description": "algedonic channels, and any element with red_line: true: days the unit has to bring the index back before the signal goes up (BEER1972, Гл. 17); line.recovery_days says the same"},
-        "ai": {"enum": ["assists", "performs"], "description": "roles (kinds the profile flags role; a gap only with of: position) and functions only: assists, people do the work with AI help; performs, AI does the work. A function without it takes the ai of the role in its performed_by (gate ИИ1 Б)"},
-        "red_line": {"type": "boolean", "description": "any element: true when it stands for a red line, a hard value a stakeholder set that is checked by data; an algedonic channel with a threshold is one without it; its value goes in line (threshold, free text, for old records). Not on kinds the profile flags light_off (notes). Read by the hints ai-decision-unanswered and red-line-without-value (gate ИИ1 Б)"},
+        "ai": {"enum": ["assists", "performs"], "description": "roles (kinds the profile flags role; a gap only with of: position) and functions only: assists, people do the work with AI help; performs, AI does the work. A function without it takes the ai of the role in its performed_by"},
+        "red_line": {"type": "boolean", "description": "any element: true when it stands for a red line, a hard value a stakeholder set that is checked by data; an algedonic channel with a threshold is one without it; its value goes in line (threshold, free text, for old records). Not on kinds the profile flags light_off (notes). Read by the hints ai-decision-unanswered and red-line-without-value"},
         "line": {
           "type": "object", "additionalProperties": false, "required": ["until"],
           "dependentRequired": {"expect": ["metric"]},
-          "description": "red lines only (red_line: true, or an algedonic channel): the line's value, a corridor (min and/or max) or a yes/no (expect), and when it is in force (gate КЛ1 В)",
+          "description": "red lines only (red_line: true, or an algedonic channel): the line's value, a corridor (min and/or max) or a yes/no (expect), and when it is in force",
           "properties": {
             "metric": {"type": "string", "minLength": 1, "description": "what is measured"},
             "unit": {"type": "string", "minLength": 1},
@@ -167,7 +167,7 @@
         },
         "observed": {
           "type": "array", "minItems": 1,
-          "description": "elements with a line only: values the data gave, each with its date and the manifest id of its source (gate КЛ1 В)",
+          "description": "elements with a line only: values the data gave, each with its date and the manifest id of its source",
           "items": {
             "type": "object", "additionalProperties": false, "required": ["value", "date", "source"],
             "properties": {
@@ -202,7 +202,7 @@
           "description": "elements (or, for a thesis, theses) the move was applied to"
         },
         "via": {"type": "string", "description": "what the move works through: the added axis, the new grain, the changed link, or for glue the shared substructure or other domain"},
-        "return": {"type": "string", "description": "the way back: what the move changes in the terms it started from (a decision, a prediction, a test) and what is lost on the way back; the hint move-return asks for it on an adjoin (dz02#l=11)"},
+        "return": {"type": "string", "description": "the way back: what the move changes in the terms it started from (a decision, a prediction, a test) and what is lost on the way back; the hint move-return asks for it on an adjoin"},
         "status": {"enum": ["candidate", "accepted", "rejected"]},
         "note": {"type": "string"}
       }
@@ -301,13 +301,13 @@
         "revise_if": {"type": "string", "description": "какой результат заставит пересмотреть предположение"},
         "type": {
           "enum": ["core", "product", "claim", "estimate", "probe", "design"],
-          "description": "how the hypothesis is read (method review 31.10, gate М1 В): core of the programme, not tested directly; methodological product, tested for realizability in activity (GP1981); empirical claim, one claim falsified by a condition and threshold written before the field; estimate of a share, cost or frequency, an interval against a decision threshold; probe, a few interviews that produce hypotheses and test none; design choice or vision, not tested"
+          "description": "how the hypothesis is read (method review 31.10): core of the programme, not tested directly; methodological product, tested for realizability in activity (GP1981); empirical claim, one claim falsified by a condition and threshold written before the field; estimate of a share, cost or frequency, an interval against a decision threshold; probe, a few interviews that produce hypotheses and test none; design choice or vision, not tested"
         },
         "rule": {
           "type": "object",
           "required": ["metric", "op", "threshold"],
           "additionalProperties": false,
-          "description": "the pre-registered decision rule, a structured revise_if: the hypothesis is refuted when <metric> <op> <threshold> (gate Ф В)",
+          "description": "the pre-registered decision rule, a structured revise_if: the hypothesis is refuted when <metric> <op> <threshold>",
           "properties": {
             "metric": {"type": "string", "minLength": 1, "description": "what is measured, e.g. «доля 55+»; a share when the threshold is strictly between 0 and 1"},
             "op": {"enum": ["<", "<=", ">", ">="], "description": "the refutation condition: refuted when the metric stands so to the threshold"},

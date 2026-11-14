@@ -1,4 +1,4 @@
-"""Renderer follow-ups of 0.5.5 (gate Г4 В): `acts_as` and `stance` shown where
+"""Renderer follow-ups of 0.5.5: `acts_as` and `stance` shown where
 `pace` is, the frames panel shows the element fields, the graph and the vault
 label their `extra` entries, the Markdown element line follows `--lang`, and a
 standalone `smd index` holds no absolute path."""

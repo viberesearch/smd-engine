@@ -1,13 +1,13 @@
 # Formal stance: where the engine uses mathematics
 
-Gate Ж1 Б (the case owner, 1 November 2026). This file says what kind of mathematics the engine uses, for which parts of a case, and what it never does. It governs `src/smd_engine/verdict.py`, `leverage.py`, `redline.py`, `agree.py` and any later numeric check. Citations are from memory and marked [UNVERIFIED] until checked against the primary text (the marks of `sources.md`).
+Decided by the case owner. This file says what kind of mathematics the engine uses, for which parts of a case, and what it never does. It governs `src/smd_engine/verdict.py`, `leverage.py`, `redline.py`, `agree.py` and any later numeric check. Citations are from memory and marked [UNVERIFIED] until checked against the primary text (the marks of `sources.md`).
 
 ## The principle
 
 1. **A formula attaches only to a component marked `nature: natural`.** A natural component is one that goes on without anyone designing it: owners ageing, firms drifting through a revenue band, the funnel of deals. The field `nature` (`natural`, `artificial`, `both`) exists on the elements of an object board. A count, a share, a rate or a hazard is a statement about natural components or about a population of them. The engine's counting rules (the Wilson interval of a share, the fragility of a verdict, the agreement of labels) apply to observations of such components.
 2. **Answers are sets, never trajectory forecasts.** The engine asks which configurations are consistent with the record, whether a state lies inside its corridor (`line`), which regime a situation is in. It does not say what a firm, a market or a person will do next year. A verdict is an interval and a status, not a prediction.
 3. **Artificial components get design mathematics.** A component that people set up (a rule, a contract, a channel, a procedure) is not forecast; it is designed. The mathematics asked of it is whether the rule keeps working when the types of its participants are unknown: bounds, worst cases, minimax regret. Robustness belongs to the procedure around a formula, not to the formula (`robustness-rules.md`).
-4. **No weights.** Rival models are carried side by side and never averaged (the case owner, 26.10).
+4. **No weights.** Rival models are carried side by side and never averaged (the case owner's decision).
 
 The engine proposes; a human signs. Every numeric proposal is a hint or a status line, and the record changes only by a sign-off.
 

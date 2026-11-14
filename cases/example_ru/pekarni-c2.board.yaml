@@ -43,7 +43,7 @@ elements:
   - {id: s-big, board: s, half: big, kind: situation, label: "независимые пекарни закрываются",
      seen_from: p-organiser}
   - {id: gap-risk, board: oo, kind: gap, label: "кто несёт риск непроданного теста?", of: position}
-  # Красная линия владельца на пилотный сезон (ворота КЛ1 В, docs/red-lines.md); наблюдений
+  # Красная линия владельца на пилотный сезон (docs/red-lines.md); наблюдений
   # пока нет: ночные отчёты начнутся вместе с цехом.
   - id: rl-unsold
     board: oo

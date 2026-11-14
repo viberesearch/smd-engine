@@ -43,7 +43,7 @@ elements:
   - {id: s-big, board: s, half: big, kind: situation, label: "independent bakeries close",
      seen_from: p-organiser}
   - {id: gap-risk, board: oo, kind: gap, label: "who carries unsold dough?", of: position}
-  # A red line the owner sets for the pilot season (gate КЛ1 В, docs/red-lines.md); no
+  # A red line the owner sets for the pilot season (docs/red-lines.md); no
   # observations yet: the nightly reports start with the plant.
   - id: rl-unsold
     board: oo

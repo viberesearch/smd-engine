@@ -1,4 +1,4 @@
-"""Gate КЛ1 В: the structured value of a red line (`line`), its observations,
+"""The structured value of a red line (`line`), its observations,
 the breach rule (redline.py), the hints red-line-breach, red-line-expired and
 red-line-outlives-pace, and the words on the pages."""
 

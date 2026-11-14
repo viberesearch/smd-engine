@@ -308,7 +308,7 @@ def test_kind_keys_flags_and_string_lists_are_checked(
 
 @pytest.mark.parametrize("empty", ["", "  ", None])
 def test_empty_labels_are_refused(empty: str | None) -> None:
-    """Gate Г7д Б: a {ru, en} label with an empty language is a profile error,
+    """A {ru, en} label with an empty language is a profile error,
     wherever the profile takes one; the shipped profiles have none."""
     for pid in profile_module.profile_ids():
         load_profile(pid)
@@ -335,7 +335,7 @@ def test_empty_labels_are_refused(empty: str | None) -> None:
 
 
 def test_a_board_short_name_is_optional() -> None:
-    """Gate Г8б В: a board's `short` names it where room is short; without one
+    """A board's `short` names it where room is short; without one
     its label stands in."""
     raw = yaml.safe_load(
         (profiles_dir() / "program-three-boards.yaml").read_text(encoding="utf-8")

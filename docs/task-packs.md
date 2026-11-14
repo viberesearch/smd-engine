@@ -1,6 +1,6 @@
 # Task packs: group work in an async mode
 
-Members of a group often share no free slot. A task pack lets each member work alone on the same material, compares the answers by a fixed procedure, and keeps the joint call for the points the members mark for discussion. Decided by the case owner on 2 November 2026 (dz02#l=11 and dz02#l=15, gate АС2 В: the tooling lives in the engine). The commands are `smd task check | render | diff | agenda`; the procedures are `procedures/task-pack.md` and `procedures/task-diff.md`; the example is `cases/example/task/` (invented).
+Members of a group often share no free slot. A task pack lets each member work alone on the same material, compares the answers by a fixed procedure, and keeps the joint call for the points the members mark for discussion. Decided by the case owner: the tooling lives in the engine. The commands are `smd task check | render | diff | agenda`; the procedures are `procedures/task-pack.md` and `procedures/task-diff.md`; the example is `cases/example/task/` (invented).
 
 The pack carries the ontology and the terms of the task, not only questions. A list of questions shares words, not concepts, and then the agreement found in the answers is only apparent (G. P. Shchedrovitsky, 1964). A disagreement the diff finds marks where the group has to state what the object is: that is what the call is for.
 
@@ -21,7 +21,7 @@ flowchart LR
 | 5. Call | all members | the points on `agenda.md` only |
 | 6. Record | the facilitator or the model, from the decisions | a patch to the board, matrix entries, the decision log |
 
-Step 2 is blind, for every member including the owner of the project. A member who reads the others first anchors on them, and the alpha of the diff then measures nothing. The diff is run after the last answer arrives. Anyone can run it: the pack's sha256 and the raw answers make every run checkable by the other members (gate АС3 В). The facilitator decides who presses the button.
+Step 2 is blind, for every member including the owner of the project. A member who reads the others first anchors on them, and the alpha of the diff then measures nothing. The diff is run after the last answer arrives. Anyone can run it: the pack's sha256 and the raw answers make every run checkable by the other members. The facilitator decides who presses the button.
 
 **Re-run rule.** In a group pack anyone re-runs the diff and gets the same bytes. In a deal pack the shared part (the diff of the core, views, agenda, `check`) is re-run by anyone with the pack and the answers; the sealed part (`smd deal verdict`, the comparison of a floor and a ceiling) only by the holder program, the only one with the sealed files. Anyone can check the result against the ledger with `smd task diff --ledger`. See `deal-mode.md`.
 
@@ -94,7 +94,7 @@ Krippendorff's alpha (`agree.alpha_nominal`) is computed over the choice items, 
 ## Reply, agenda, call
 
 An open point is one whose route waits for the members, `call` or `mark_each`. Every member except the one who raised an `only_one` point replies to each open point. `smd task agenda` puts a point on the call when:
-- at least one member chose `discuss`, whatever its class (gate АС5 А), or
+- at least one member chose `discuss`, whatever its class, or
 - it is open and a member did not reply: a missing reply counts as `discuss`, and the agenda says which member.
 
 A point not on the call is settled, and the agenda says how: by its class (accepted, accepted with no objection, positions recorded, a check assigned), or by the replies (`replies`: everyone replied accept or keep). Each call point shows the class beside it, so a member sees when `discuss` is on something a check could settle.

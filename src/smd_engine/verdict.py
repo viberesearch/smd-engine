@@ -30,7 +30,7 @@ Robustness rules (docs/method/robustness-rules.md):
   k/(n+m) and (k+m)/(n+m); Manski 2003, Partial Identification of Probability
   Distributions), Wilson on n+m.
 
-The verdict is a proposal (audit of 31.10, formal section 4, row 6; gate Ф В):
+The verdict is a proposal (audit of 31.10, formal section 4, row 6):
 the record changes only after an `accept_result` sign-off by a human.
 """
 

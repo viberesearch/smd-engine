@@ -1,6 +1,6 @@
 # Red lines
 
-A red line is an absolute value that a stakeholder sets and data check: a threshold (a number) or yes/no (the case owner 26.10). Its term is matched to the pace of its tier. This file gives the fields that record a red line, its value and what the data gave (gates ИИ1 Б and КЛ1 В, 31.10.2026). The other element fields are in `docs/data-model.md`, and the checks in `docs/checks.md`.
+A red line is an absolute value that a stakeholder sets and data check: a threshold (a number) or yes/no (the case owner's decision). Its term is matched to the pace of its tier. This file gives the fields that record a red line, its value and what the data gave. The other element fields are in `docs/data-model.md`, and the checks in `docs/checks.md`.
 
 ## Which elements are red lines
 

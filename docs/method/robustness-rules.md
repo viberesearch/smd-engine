@@ -1,6 +1,6 @@
 # Robustness rules R1-R6
 
-The engine's rules for numeric outputs and numeric claims (gate Ж2 Б; stance in `formal-stance.md`). Robustness belongs to the procedure around a formula. Each rule says what the record carries, what the engine does, and where it does not apply. All fields are optional; a record without them reads as before.
+The engine's rules for numeric outputs and numeric claims (stance in `formal-stance.md`). Robustness belongs to the procedure around a formula. Each rule says what the record carries, what the engine does, and where it does not apply. All fields are optional; a record without them reads as before.
 
 ## R1 domain
 

@@ -82,7 +82,7 @@ LABELS: dict[str, dict[str, Any]] = {
                 "reflexive": "рефлексивная",
                 "external": "внешняя",
             },
-            # how AI takes part in a role or a function (gate ИИ1 Б)
+            # how AI takes part in a role or a function
             "ai": {"assists": "ИИ помогает", "performs": "выполняет ИИ"},
             # who brought an element or a thesis in (`voice`)
             "voice": {
@@ -185,7 +185,7 @@ LABELS: dict[str, dict[str, Any]] = {
             "breach": "вне линии с {start} по {end} ({days})",
             "still": "и сейчас",
         },
-        # words of a red line's `line` and its last observation (gate КЛ1 В)
+        # words of a red line's `line` and its last observation
         "line_words": {
             "between": "от {min} до {max}",
             "at_least": "не ниже {min}",
@@ -544,7 +544,7 @@ LABELS: dict[str, dict[str, Any]] = {
 # The Russian pages name the sign-off functions by the words of "signoff".
 LABELS["ru"]["values"]["function"] = LABELS["ru"]["signoff"]
 # The graph's details panel names the status of a thesis, a hypothesis and a K
-# by the words the page and the index use, in both languages (gate Г8а В).
+# by the words the page and the index use, in both languages.
 for _lang in ("ru", "en"):
     LABELS[_lang]["values"]["thesis_status"] = LABELS[_lang]["thesis_status"]
     LABELS[_lang]["values"]["hyp_status"] = LABELS[_lang]["hyp_status"]

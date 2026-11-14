@@ -1,4 +1,4 @@
-"""Gate ИИ1 Б: `ai` on roles and functions, `red_line` on elements, the
+"""`ai` on roles and functions, `red_line` on elements, the
 effective-ai rule, the hint ai-decision-unanswered (validate/ai.py) and the AI
 share line of `smd status` and `smd index`."""
 

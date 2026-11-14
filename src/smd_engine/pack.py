@@ -8,7 +8,7 @@ needs nothing else; Claude Code is not required.
 A procedure names the profile it is for in its front matter (`profile`, or
 `any`). A procedure for another profile than the records' is refused; one it
 names is left out. With board sets among the records, the pack lists the
-skeleton of the latest cycle as the cells a reading fills (gate Ш12).
+skeleton of the latest cycle as the cells a reading fills.
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ def _board_sets(records: list[Path]) -> list[tuple[Path, dict[str, Any]]]:
 
 
 def _cells(boards: list[tuple[Path, dict[str, Any]]]) -> tuple[Path, str] | None:
-    """The cells a reading fills before it starts (gate Ш12): the elements of
+    """The cells a reading fills before it starts: the elements of
     the latest cycle whose kinds the profile flags `skeleton`, one line each.
     Schemes come first, information is laid into them (GP-Guide11 ¶5)."""
     if not boards:

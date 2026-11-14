@@ -1,4 +1,4 @@
-"""AI on the boards (gate ИИ1 Б, the case owner 31.10.2026): AI is an actor, not a
+"""AI on the boards (the case owner's decision): AI is an actor, not a
 new kind of flow. A role (a kind the profile flags `role`) or a function says
 how AI takes part in it with `ai`: `assists` (people do the work with AI help)
 or `performs` (AI does the work); the actor itself goes in `fillers`

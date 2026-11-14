@@ -1,5 +1,5 @@
 """The typed standard of hypotheses and the decision rule (method review of
-31.10, gates М1 В and Ф В): schema, Wilson interval, verdict, hints."""
+31.10): schema, Wilson interval, verdict, hints."""
 
 from __future__ import annotations
 

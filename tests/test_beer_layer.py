@@ -1,4 +1,4 @@
-"""Gate Бир3 В: the Beer layer of `management-four-boards` (BEER1972), its
+"""The Beer layer of `management-four-boards` (BEER1972), its
 fields, kind, relations and hints (validate/management.py), and its example."""
 
 from __future__ import annotations
@@ -479,7 +479,7 @@ def test_model_of_whole_one_filler(case: dict[str, Any]) -> None:
 def test_written_model_of_whole_does_not_leave_with_its_holder(
     case: dict[str, Any],
 ) -> None:
-    """Gate Г5б Б: a model of the whole written down and kept apart from the
+    """A model of the whole written down and kept apart from the
     people stays when its one holder leaves; the other hints still read it."""
     assert len(found(case, "hint", "m-bakery")) == 1
     el(case, "m-bakery")["written"] = True
@@ -491,7 +491,7 @@ def test_written_model_of_whole_does_not_leave_with_its_holder(
 
 
 def test_written_model_of_whole_still_needs_a_keeper(case: dict[str, Any]) -> None:
-    """Gate Г7г А: a written model of the whole that nobody `uses` does not
+    """A written model of the whole that nobody `uses` does not
     satisfy `no-model-of-whole`; the places filling system 4 still get it."""
     el(case, "m-bakery")["written"] = True
     case["relations"] = [

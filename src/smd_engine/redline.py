@@ -1,7 +1,7 @@
-"""Red lines read from observations (gate КЛ1 В, the case owner 31.10.2026).
+"""Red lines read from observations (the case owner's decision).
 
-A red line is an absolute value a stakeholder set and data check (the case owner
-26.10): a corridor (`line.min` and/or `line.max`) or a yes/no (`line.expect`).
+A red line is an absolute value a stakeholder set and data check (the case
+owner's decision): a corridor (`line.min` and/or `line.max`) or a yes/no (`line.expect`).
 It is in force from `line.since` (else the record's `date`) to `line.until`.
 Observations `{value, date, source}` sit on the same element, in `observed`.
 

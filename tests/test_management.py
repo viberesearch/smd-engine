@@ -1,4 +1,4 @@
-"""Gate Ш13 В amended by Ш15 В: G.P.'s management scheme as the profile
+"""G.P.'s management scheme as the profile
 `management-four-boards`, its example and its hints (validate/management.py)."""
 
 from __future__ import annotations

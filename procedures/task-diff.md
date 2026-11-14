@@ -12,7 +12,7 @@ inputs:
 outputs:
   - the same `diff.yaml` with the model's classes written into it (marked `class_by` model), marked as an AI draft
   - "`diff.md` and `diff.html` rendered again from it"
-sources: ["decision log dz02#l=11 and dz02#l=15 (case owner, gates АС3 В, АС4 А, АС5 А)", "decision log dz02#l=43 and dz02#l=47 (deal mode)", "Krippendorff 2011 (alpha)", "docs/task-packs.md"]
+sources: ["docs/task-packs.md", "docs/deal-mode.md", "Krippendorff 2011 (alpha)"]
 ---
 
 # The model's part of the diff of a task pack

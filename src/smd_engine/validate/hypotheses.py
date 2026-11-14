@@ -1,6 +1,6 @@
 """Hypotheses: links, and a result only on a field artefact; the typed
 standard (`type`) and the decision rule (`rule`, `observed`) of the method
-review of 31.10 (gates М1 В, Ф В)."""
+review of 31.10."""
 
 from __future__ import annotations
 

@@ -1,6 +1,6 @@
 # Deal mode: task packs for a sale or transfer
 
-A task pack (see `task-packs.md`) serves a group that answers apart. Deal mode adds optional fields so that the same cycle serves counterparties: a seller, a buyer, brokers, and a neutral holder of one sealed number. Nothing here changes a group pack: a pack with none of the new fields validates, renders and diffs byte for byte as before (`tests/test_deal_golden.py`). Schema stays `0.1`; deal mode came with 0.7.0, 0.7.1 added signatures and per-position agendas, and 0.7.2 bound consents and answers to the pack and added `smd deal verify`. The invented example is `cases/example/deal/`. The decisions behind it are the case owner's, 2 November 2026 (dz02#l=43, dz02#l=47, and dz02#l=55 on the price: asking price first).
+A task pack (see `task-packs.md`) serves a group that answers apart. Deal mode adds optional fields so that the same cycle serves counterparties: a seller, a buyer, brokers, and a neutral holder of one sealed number. Nothing here changes a group pack: a pack with none of the new fields validates, renders and diffs byte for byte as before (`tests/test_deal_golden.py`). Schema stays `0.1`; deal mode came with 0.7.0, 0.7.1 added signatures and per-position agendas, and 0.7.2 bound consents and answers to the pack and added `smd deal verify`. The invented example is `cases/example/deal/`. The decisions behind it are the case owner's, among them the asking price first.
 
 What deal mode is for: the parties read the same description of the business, find where they read it differently, and arrive at the table with one picture. They may then agree on everything except the price. That is a normal, successful result, so the price is never a stop. The seller states an asking price in the pack, and the price is bargained at an in-person meeting. Only if the seller switches it on does the engine also report a flag on whether his sealed floor and the buyer's sealed ceiling met.
 
@@ -161,7 +161,7 @@ Anyone can run `smd task diff --ledger verdicts.yaml` and check that the verdict
 
 ## Trust step for pilots
 
-In a pilot the sealed files reach an organisation that runs the holder program. This is a trust step in that organisation and its machine; `local-v1` does not remove it. Signatures (above) stop the operator from consenting or committing for a party, not from reading the numbers. No dependency is added for it; the transfer happens outside the engine (decision ДМ5 А).
+In a pilot the sealed files reach an organisation that runs the holder program. This is a trust step in that organisation and its machine; `local-v1` does not remove it. Signatures (above) stop the operator from consenting or committing for a party, not from reading the numbers. No dependency is added for it; the transfer happens outside the engine.
 
 1. The party encrypts the sealed file to the organisation's age key, on his own machine, and sends only the encrypted file.
 2. The organisation decrypts into the run only, on a RAM disk, runs `smd deal verdict`, then unmounts the disk.

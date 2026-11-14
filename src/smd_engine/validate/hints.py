@@ -394,7 +394,7 @@ def hint_no_new_scheme(ctx: Ctx) -> list[Finding]:
     return []
 
 
-# Gates Ш8-Ш12: G.P.'s «Программа действий» (GP-Guide11, т. 4, 1981), read
+# G.P.'s «Программа действий» (GP-Guide11, т. 4, 1981), read
 # against т. 5 (GP-T5, 1988); where the two disagree, the later text is cited.
 # Procedures that lay read material into a board: the ingestion chain.
 INGESTION = ("ingest-transcript", "theses-to-board")

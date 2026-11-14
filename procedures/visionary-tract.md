@@ -63,7 +63,7 @@ Steps 1-4 are the program's "four procedures"; steps 5 and 6 are its continuatio
 - `label` in one sentence, in plain words, in the language of the human's materials;
 - `cites` the source address of every fact you take from a source; an element with no source states that it is your wording;
 - from step 3 on, `move: {op, from, via, status: candidate}` (docs/data-model.md, "Moves"). `from` lists the earlier accepted elements the move was applied to. In proposal mode it may also cite candidates, each named as the working assumption of its step. `via` is required in this procedure for every op and names the shared substructure, the changed links, the scale or the added axis, as each step says; the hint `move-via` names a candidate move of the tract's steps without one;
-- an `adjoin` also takes `return`, its way back: what the move changes in the terms it started from (a decision, a prediction, a test) and what is lost on the way back (step 6, dz02#l=11). The hint `move-return` names an adjoin without one.
+- an `adjoin` also takes `return`, its way back: what the move changes in the terms it started from (a decision, a prediction, a test) and what is lost on the way back (step 6). The hint `move-return` names an adjoin without one.
 
 Use only the fields of `docs/data-model.md`. Elements have no status field of their own: the move status and `voice: ai` are the marks that the wording is yours and awaits the human.
 

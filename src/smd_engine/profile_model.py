@@ -49,7 +49,7 @@ TOP_KEYS = {
 }
 # `short` is optional: the board's name where room is short (the legend's
 # transitions, the graph's planes, the frames' element details); the label
-# stands in when it is absent (gate Г8б В).
+# stands in when it is absent.
 BOARD_KEYS = {"id", "label", "short", "halves", "region", "colour", "split"}
 BOARD_FLAGS = ("object",)
 # A board template (`per_record: true`): no region or halves; the kinds its
@@ -107,10 +107,10 @@ HINT_KINDS = {"entry": "entry", "goal-without-breakdown": "goal"}
 # Elements on one board past which the hint board-dense advises folding or
 # splitting it; a profile sets its own in `board_dense` (docs/checks.md).
 BOARD_DENSE = 15
-# The kinds `seen_from` may name (gate Г3 Б): a position, or a reflexive
+# The kinds `seen_from` may name: a position, or a reflexive
 # position where the profile has that kind; never a place for others.
 SEEN_FROM_KINDS = ("position", "reflexive_position")
-# The kinds `reflected_from` may name (gate Г5а Б): the same, so that the
+# The kinds `reflected_from` may name: the same, so that the
 # reflexive exit of a cycle may be recorded on a reflexive position.
 REFLECTED_FROM_KINDS = SEEN_FROM_KINDS
 # The SessionFlow questions render/sessionflow.py fills from the profile.

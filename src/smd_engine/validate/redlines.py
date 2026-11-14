@@ -1,4 +1,4 @@
-"""Red lines on the boards (gates ИИ1 Б and КЛ1 В): which elements are red
+"""Red lines on the boards: which elements are red
 lines, what they are linked to, the checks of their structured value `line`
 and of their `observed` values, and the hints that read them
 (src/smd_engine/redline.py holds the breach rule)."""
@@ -142,8 +142,8 @@ def check_lines(ctx: Ctx) -> list[Finding]:
 @hint("red-line-without-value")
 def hint_red_line_without_value(ctx: Ctx) -> list[Finding]:
     """A red line is an absolute value, a threshold or yes/no that data check
-    (the case owner 26.10): an element with `red_line: true` names it in `line` (or,
-    for old records, in the free-text `threshold`)."""
+    (the case owner's decision): an element with `red_line: true` names it in
+    `line` (or, for old records, in the free-text `threshold`)."""
     return [
         Finding(
             "hint",
@@ -190,7 +190,7 @@ def hint_red_line_expired(ctx: Ctx) -> list[Finding]:
 @hint("red-line-outlives-pace")
 def hint_red_line_outlives_pace(ctx: Ctx) -> list[Finding]:
     """A line in force longer than the `pace` of an element it is linked to:
-    the term is matched to the pace of its tier (the case owner 26.10, H24)."""
+    the term is matched to the pace of its tier (the case owner's decision)."""
     out = []
     for el in ctx.by_id.values():
         if "line" not in el:

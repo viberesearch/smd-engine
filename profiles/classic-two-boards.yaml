@@ -62,7 +62,7 @@ hints:
   - ai-drafts
   - ai-variants
   - no-new-scheme
-  # Gates Ш8-Ш12 (GP-Guide11 «Программа действий»; GP-T5)
+  # G.P.'s «Программа действий» (GP-Guide11; GP-T5)
   - object-from-inside
   - external-without-reflection
   - goal-without-breakdown
@@ -77,7 +77,7 @@ hints:
   - function-flows
   - unlinked-functions
   - idle-positions
-  # AI on the boards, gate ИИ1 Б (validate/ai.py)
+  # AI on the boards (validate/ai.py)
   - ai-decision-unanswered
   - red-line-without-value
   - red-line-outlives-pace

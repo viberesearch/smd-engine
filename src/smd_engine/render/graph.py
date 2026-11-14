@@ -141,7 +141,7 @@ def _words(values: dict[str, tuple[str, str]], lang: str) -> dict[str, str]:
     """The words the details panel shows for a node's fixed values, by key
     (`status`, `voice`, `epistemic`), from (`value_word` field, value) pairs;
     a value left out stays out. The node keeps the ids, which graph.js and the
-    vault's properties read (gate Г7а Б)."""
+    vault's properties read."""
     return {k: value_word(field, v, lang) for k, (field, v) in values.items() if v}
 
 
@@ -378,7 +378,7 @@ def graph_model(
         "id": data.get("id", ""),
         "date": str(data.get("date", "")),
         "boards": {b: profile.board_label(b, lang) for b in boards},
-        # the short names, which graph.js writes on the planes (gate Г8б В)
+        # the short names, which graph.js writes on the planes
         "board_shorts": {b: profile.board_short(b, lang) for b in boards},
         # the height of each plane, which graph.js draws them at
         "planes": {b: z * LAYER for b, z in plane_z.items()},

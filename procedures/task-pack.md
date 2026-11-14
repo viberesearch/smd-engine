@@ -15,7 +15,7 @@ outputs:
   - "`pack.md` and `pack.html` from `smd task render`"
   - a list of the choices the builder made that the facilitator should confirm
 next: task-diff
-sources: ["decision log dz02#l=11 and dz02#l=15 (case owner, gate АС2 В)", "G. P. Shchedrovitsky 1964 (shared ontology and concepts before a joint discussion)"]
+sources: ["docs/task-packs.md", "G. P. Shchedrovitsky 1964 (shared ontology and concepts before a joint discussion)"]
 ---
 
 # Build a task pack for a group that answers apart

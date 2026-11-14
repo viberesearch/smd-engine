@@ -211,7 +211,7 @@ def test_seen_from_is_expected_on_a_process_board(oru: dict[str, Any]) -> None:
 
 
 def test_seen_from_takes_a_reflexive_position(oru: dict[str, Any]) -> None:
-    """Gate Г3 Б: an element or a record board may be seen from a reflexive
+    """An element or a record board may be seen from a reflexive
     position, and a merge keeps the link."""
     el(oru, "k-retro")["seen_from"] = "p-reflexive"
     oru["boards"][0]["seen_from"] = "p-reflexive"
@@ -243,7 +243,7 @@ def test_seen_from_refuses_a_place_for_others(oru: dict[str, Any]) -> None:
 
 
 def test_reflected_from_takes_a_reflexive_position(oru: dict[str, Any]) -> None:
-    """Gate Г5а Б: the reflexive exit of a cycle may be recorded on a reflexive
+    """The reflexive exit of a cycle may be recorded on a reflexive
     position; `smd revise` sets it, and the stance warning reads it too."""
     oru["reflected_from"] = "p-reflexive"
     assert found(oru) == [] and found(oru, "warning") == []
@@ -322,10 +322,10 @@ def test_graph_vault_index_markdown_and_pack(
 def test_legend_and_index_name_boards_and_templates_by_label(
     oru: dict[str, Any],
 ) -> None:
-    """Gate Г7б Б: the SVG legend names the boards of a transition, and the
+    """The SVG legend names the boards of a transition, and the
     index's record-boards table the template, by their labels; the legend by
-    the boards' short names, a record board by its own label (gate Г8б В),
-    and a transition's label after a dash, not in brackets (gate Г8в В)."""
+    the boards' short names, a record board by its own label,
+    and a transition's label after a dash, not in brackets."""
     svg = render_svg(oru, "ru")
     assert "4 аппарат → ночной замес теста — кто передаёт тесто" in svg
     assert "2 полисистема → ОРУ (верх) — идеал в будущем" in svg
@@ -495,7 +495,7 @@ def test_legend_lines_break_between_transitions() -> None:
 def test_short_names_on_the_graph_planes_and_in_the_frames(
     oru: dict[str, Any],
 ) -> None:
-    """Gate Г8б В: the graph writes the short names on its planes, and the
+    """The graph writes the short names on its planes, and the
     frames name an element's board by it; the panels and tables keep labels."""
     model = graph_model(oru, "ru")
     assert model["board_shorts"]["ap"] == "аппарат"

@@ -1,5 +1,5 @@
 """Graph signatures the procedures used to check by hand (method review
-31.10.2026, gates Ф В and У В): cycles of `belongs`, `subordinates` and move
+31.10.2026): cycles of `belongs`, `subordinates` and move
 sources as errors; the empty places of a functional plan (functional-plan.md
 §4) and the typical errors E2, E3, E6/E11, E12 and E14 of a group screen
 (qualification-pass.md §3.2) as hints. `flow` may close a cycle (a position

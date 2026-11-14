@@ -71,7 +71,7 @@ Systems of systems (the third block of the lecture): at the technological order 
 | Level | Tier of a business | Where it goes in a record |
 |---|---|---|
 | 7 ontology | none: there is no seventh tier. Ontology is the frame of tier 1, recorded as an ontology record | the `ontology` record of the case (`object`, `valid_for`, `lives_in`, `tempos`, `horizon`, `covers`; lens `khaprov-ontology`) |
-| 6 culture, axiology | 1 намерение: the stated purpose and values of each position regarding the business. Culture as lived is tier 6 организация, not tier 1 (case owner 09.11.2026) | an element tagged with tier 1 when the case has a tier taxonomy, `pace` in years; a record of culture as lived is tagged tier 6 |
+| 6 culture, axiology | 1 намерение: the stated purpose and values of each position regarding the business. Culture as lived is tier 6 организация, not tier 1 | an element tagged with tier 1 when the case has a tier taxonomy, `pace` in years; a record of culture as lived is tagged tier 6 |
 | 5 politics | 2 модель бизнеса, 3 юридическое лицо | as above, tiers 2 and 3 |
 | 4 strategy | 2 модель бизнеса, 3 юридическое лицо | as above, tiers 2 and 3 |
 | 3 programs | 4 продукт | as above, tier 4 |

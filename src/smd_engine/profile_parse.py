@@ -54,7 +54,7 @@ from smd_engine.screen import (
 
 
 def _labels(raw: Any, where: str, key: str = "label") -> dict[str, str]:
-    """A {ru, en} label: both languages, text, neither empty (gate Г7д Б). A
+    """A {ru, en} label: both languages, text, neither empty. A
     value left blank in the YAML (`ru:`) reads as None and is empty too."""
     if not isinstance(raw, dict) or not {"ru", "en"} <= raw.keys():
         raise ProfileError(f"{where}: {key} needs ru and en")

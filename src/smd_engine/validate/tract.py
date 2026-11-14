@@ -1,6 +1,6 @@
 """The visionary tract's checks on its candidates (visionary-tract.md §1, §3,
-§5), moved from the procedure into the validator (method review 31.10.2026,
-gate У В): the garland, the bridge's sources and `via` on the tract's moves;
+§5), moved from the procedure into the validator (method review 31.10.2026):
+the garland, the bridge's sources and `via` on the tract's moves;
 the `return` of an adjoin."""
 
 from __future__ import annotations

@@ -1,5 +1,4 @@
-"""Hints of G.P.'s management scheme, the profile `management-four-boards`
-(gate Ш13 В as amended by Ш15 В).
+"""Hints of G.P.'s management scheme, the profile `management-four-boards`.
 
 Unlike the hints of hints.py, these name the kinds and relation kinds of that
 profile; each hint registers the ids it names (`hint(..., kinds, relations)`),
@@ -13,18 +12,18 @@ GP1975a where they disagree. The 1981 hint `manage-without-forecast`
 `manage-without-knowledge`: in 1988 forecasting is «форма подмены принципов
 оргуправленческой работы сциентистскими принципами» (GP-T5 p. 251).
 
-The Beer layer of the profile (gate Бир3 В) adds three hints from Stafford
+The Beer layer of the profile adds three hints from Stafford
 Beer, «Мозг фирмы» (BEER1972, cited by chapter): `single-node-metasystem`,
 `line-without-recovery` and `absorbed-into-system-1`. They read the field
 `vsm_system` (Beer's systems 1-5) of posts and positions, the kind
 `algedonic_channel` with `threshold` and `recovery_time` (a stakeholder's red
 line is recorded as one), and the relations `escalates` and `captures`.
-Gate Г2 В adds `no-model-of-whole` and `model-of-whole-one-filler`: they read
-the field `of_whole` of models (the firm's model of itself and its
+The model of the whole adds `no-model-of-whole` and `model-of-whole-one-filler`:
+they read the field `of_whole` of models (the firm's model of itself and its
 environment, kept by system 4, Гл. 13) and the relation `uses` from the post
-or position that holds such a model. Gate Г5б Б adds the field `written` of
-such a model: written down and kept apart from the people, it does not leave
-with its one holder, so `model-of-whole-one-filler` passes it by.
+or position that holds such a model. The field `written` marks such a model
+written down and kept apart from the people: it does not leave with its one
+holder, so `model-of-whole-one-filler` passes it by.
 """
 
 from __future__ import annotations
@@ -48,7 +47,7 @@ METASYSTEM = frozenset({3, 4, 5})
 CHANNEL = "algedonic_channel"
 ADDRESSES = ("post", "position", "place_for_others")
 
-# Gate Ш10 В revised by Ш15 Б: the kinds a position's representation is
+# The kinds a position's representation is
 # expected among, by `acts_as`. The table is the engine's reading of GP-T5;
 # G.P. gives no table. A functionary takes no object (GP-Guide10 ¶7).
 FIT: dict[str, tuple[tuple[str, ...], str]] = {
@@ -356,7 +355,7 @@ def hint_polysystem(ctx: Ctx) -> list[Finding]:
     ]
 
 
-# Beer layer (gate Бир3 В): BEER1972, Stafford Beer, «Мозг фирмы».
+# Beer layer: BEER1972, Stafford Beer, «Мозг фирмы».
 
 
 def _filler(ctx: Ctx, e: dict[str, Any]) -> tuple[str, str] | None:
@@ -424,7 +423,7 @@ def hint_line_without_recovery(ctx: Ctx) -> list[Finding]:
     """A red line with no recovery time (`recovery_time` or
     `line.recovery_days`) or no escalation address. A red line is an element
     with `red_line: true` or an algedonic channel with a value (a `threshold`
-    or a `line`, gate КЛ1 В); robustness rule R6, on every profile. The
+    or a `line`); robustness rule R6, on every profile. The
     address is an `escalates` relation from it to a post, position or place
     for others where the profile has the relation (`management-four-boards`:
     only that counts); on a profile without it, a `flow` with
@@ -516,7 +515,7 @@ def hint_absorbed_into_system_1(ctx: Ctx) -> list[Finding]:
     return out
 
 
-# Model of the whole (gate Г2 В): a model flagged `of_whole` is the firm's
+# Model of the whole: a model flagged `of_whole` is the firm's
 # model of itself and its environment, the model Beer's system 4 keeps
 # (BEER1972 Гл. 13). A post or position holds a model when it `uses` it.
 
@@ -578,7 +577,7 @@ def hint_model_of_whole_one_filler(ctx: Ctx) -> list[Finding]:
     (`_filler`); a reflexive position counts by its fillers too; a holder of
     another kind (a group, a place for others), or a shared one, makes it held
     by more than one. A model with `written: true` is kept apart from the
-    people (gate Г5б Б): the person leaves, the record stays."""
+    people: the person leaves, the record stays."""
     out: list[Finding] = []
     for m in _models_of_whole(ctx):
         if m.get("written") is True:

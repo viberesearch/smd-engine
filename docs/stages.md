@@ -20,41 +20,41 @@ Plan approved 2026-10-25 (`docs/plan.md`). Each step is a branch and a PR. The s
 | 10 | Code structure: check registry, render assets | done in v0.2.4: the validator is a package with a check registry; the frames and graph assets are package files |
 | docs | Architecture section, command tables and this file (update plan step 10) | done in v0.3.7 |
 | 11 | Open release preparation (update plan step 11) | done in v0.3.6: licence, public READMEs, `README_ru.md`, `cases/example_ru/`, release workflow |
-| Ш8-Ш12 | Gates Ш8-Ш12 (G.P.'s «Программа действий» against т. 5): element fields, hints, the three-positions lens | done in v0.3.8 |
-| Ш13 | G.P.'s management scheme as the profile `management-four-boards` | done in v0.4.0 |
+| Action programme | G.P.'s «Программа действий» against т. 5: element fields, hints, the three-positions lens | done in v0.3.8 |
+| Management scheme | G.P.'s management scheme as the profile `management-four-boards` | done in v0.4.0 |
 | boards | Record boards from profile templates; process boards on their own boards in the management profile | done in v0.5.0 |
-| Х1 | Space-time continuum of an ontology (Khaprov, podcast on ontology, 28.10.2026): ontology fields `lives_in`, `tempos`, `horizon`, `covers`, element field `pace`, the hint `ontology-outlives-pace`, the lens `khaprov-ontology` 0.2.0 | done in v0.5.3 |
-| Бир3 | Beer layer of the management profile (Beer, «Мозг фирмы»): `vsm_system`, `algedonic_channel`, `escalates`, `filters`, three hints, the lens `beer-viable-system`, the example `pekarnya-holding-c1` | done in v0.5.4 |
-| Г2 | Model of the whole (Beer, Гл. 13): field `of_whole` on `model` in the management profile, held through `uses`; hints `no-model-of-whole` and `model-of-whole-one-filler`; the lens `beer-viable-system` 0.2.0 | done in v0.5.6 |
-| Г3 | `seen_from` accepts a reflexive position as well as a position | done in v0.5.6 |
-| Г5а | `reflected_from` accepts a reflexive position as well as a position | done in v0.5.7 |
-| Г5б | A written-down model of the whole: field `written` on kinds flagged `of_whole`; `model-of-whole-one-filler` passes such a model by; the lens `beer-viable-system` 0.3.0 | done in v0.5.7 |
-| Г5в | Russian on the pages: the digest's own words, move names by language, singular kind labels `label_one` in the profiles | done in v0.5.7 |
-| Г6 | Russian words for the fixed values on the Russian pages: relation kinds, epistemic, move and record status, frame state, a thesis's voice, belt and kind, sign-off functions; board labels in the page's element table | done in v0.5.7 |
-| Г7а | Words for the status, voice and epistemic status in the graph's details panel; the graph keeps the ids in its data | done in v0.5.8 |
-| Г7б | Board labels and halves in the SVG legend's transitions; template labels in the index's record-boards table | done in v0.5.8 |
-| Г7в | «заявлено» and «проверено» confirmed; no change | done in v0.5.8 |
-| Г7г | A written model of the whole still needs a keeper for `no-model-of-whole`: docs and the lens `beer-viable-system` 0.3.1 | done in v0.5.8 |
-| Г7д | A profile label with an empty `ru` or `en` is a profile error | done in v0.5.8 |
-| Г8а | English words for the statuses in the graph's details panel, as on the page and the index | done in v0.5.9 |
-| Г8б | An optional short board name `short` in the profiles, used in the SVG legend's transitions, on the graph's planes and in the frames' element details | done in v0.5.9 |
-| Г8в | A transition's label after a dash in the SVG legend, not in brackets; the management profile's upper board renamed «Верхняя система ОРУ» | done in v0.5.9 |
-| Г8г | The index's record-boards table names a board by its own label, beside the template | done in v0.5.9 |
-| Ф1 | Run stamp v2: `pack_sha256`, `inputs`, `temperature`, `sample`; `smd pack` prints its hash; `smd revise` drops the stamp | done in v0.6.0 |
-| Ф2, Ф3 | Graph signatures and procedure self-checks in the validator (functional plan, E2-E14, garland, bridge, `via`, cooperation, translation loss); acyclicity errors; every hint names its procedure; `board-dense` | done in v0.6.0 |
-| Ф4 | `smd agree`: Krippendorff's alpha on the labels of N runs, coverage of cited addresses | done in v0.6.0 |
-| Ф5, У | `smd new`, `smd status`, `smd next`; hypothesis leverage order (a proposal); `docs/first-board.md`, `docs/glossary.md` | done in v0.6.0 |
-| М1, Ф6 | Hypothesis `type` (core, product, claim, estimate, probe, design), `rule` and `observed`; the Wilson interval proposes a verdict; six hints | done in v0.6.0 |
+| Ontology in time | Space-time continuum of an ontology (Khaprov, podcast on ontology, 28.10.2026): ontology fields `lives_in`, `tempos`, `horizon`, `covers`, element field `pace`, the hint `ontology-outlives-pace`, the lens `khaprov-ontology` 0.2.0 | done in v0.5.3 |
+| Beer layer | Beer layer of the management profile (Beer, «Мозг фирмы»): `vsm_system`, `algedonic_channel`, `escalates`, `filters`, three hints, the lens `beer-viable-system`, the example `pekarnya-holding-c1` | done in v0.5.4 |
+| Model of the whole | Model of the whole (Beer, Гл. 13): field `of_whole` on `model` in the management profile, held through `uses`; hints `no-model-of-whole` and `model-of-whole-one-filler`; the lens `beer-viable-system` 0.2.0 | done in v0.5.6 |
+| Seen from | `seen_from` accepts a reflexive position as well as a position | done in v0.5.6 |
+| Reflected from | `reflected_from` accepts a reflexive position as well as a position | done in v0.5.7 |
+| Written model | A written-down model of the whole: field `written` on kinds flagged `of_whole`; `model-of-whole-one-filler` passes such a model by; the lens `beer-viable-system` 0.3.0 | done in v0.5.7 |
+| Russian pages | Russian on the pages: the digest's own words, move names by language, singular kind labels `label_one` in the profiles | done in v0.5.7 |
+| Russian values | Russian words for the fixed values on the Russian pages: relation kinds, epistemic, move and record status, frame state, a thesis's voice, belt and kind, sign-off functions; board labels in the page's element table | done in v0.5.7 |
+| Details panel words | Words for the status, voice and epistemic status in the graph's details panel; the graph keeps the ids in its data | done in v0.5.8 |
+| Legend labels | Board labels and halves in the SVG legend's transitions; template labels in the index's record-boards table | done in v0.5.8 |
+| Status words | «заявлено» and «проверено» confirmed; no change | done in v0.5.8 |
+| Model keeper | A written model of the whole still needs a keeper for `no-model-of-whole`: docs and the lens `beer-viable-system` 0.3.1 | done in v0.5.8 |
+| Empty labels | A profile label with an empty `ru` or `en` is a profile error | done in v0.5.8 |
+| English statuses | English words for the statuses in the graph's details panel, as on the page and the index | done in v0.5.9 |
+| Short names | An optional short board name `short` in the profiles, used in the SVG legend's transitions, on the graph's planes and in the frames' element details | done in v0.5.9 |
+| Transition labels | A transition's label after a dash in the SVG legend, not in brackets; the management profile's upper board renamed «Верхняя система ОРУ» | done in v0.5.9 |
+| Index labels | The index's record-boards table names a board by its own label, beside the template | done in v0.5.9 |
+| Run stamp | Run stamp v2: `pack_sha256`, `inputs`, `temperature`, `sample`; `smd pack` prints its hash; `smd revise` drops the stamp | done in v0.6.0 |
+| Graph checks | Graph signatures and procedure self-checks in the validator (functional plan, E2-E14, garland, bridge, `via`, cooperation, translation loss); acyclicity errors; every hint names its procedure; `board-dense` | done in v0.6.0 |
+| Agreement | `smd agree`: Krippendorff's alpha on the labels of N runs, coverage of cited addresses | done in v0.6.0 |
+| New users | `smd new`, `smd status`, `smd next`; hypothesis leverage order (a proposal); `docs/first-board.md`, `docs/glossary.md` | done in v0.6.0 |
+| Hypothesis standard | Hypothesis `type` (core, product, claim, estimate, probe, design), `rule` and `observed`; the Wilson interval proposes a verdict; six hints | done in v0.6.0 |
 | 0.6.0 follow-ups | Example plans drawn; `carries` on `flow` and chain receivers; `smd next` from hint pointers; SessionFlow shows hypothesis fields | done in v0.6.1 |
-| ИИ1 | `ai: assists / performs` on roles and functions; `red_line`; hint `ai-decision-unanswered`; AI share line in `smd status` and the index | done in v0.6.1 |
-| КЛ1 | Structured red line `line` (corridor or yes/no, `since`/`until`, recovery) and `observed`; breach rule; hints for breach, expiry, pace; `docs/red-lines.md` | done in v0.6.1 |
-| ОТП1 | Lettered part ids for split hypotheses (`H2a`, `H2b`) in the board and patch schemas | done in v0.6.2 |
-| Ж1, Ж2 | Formal stance and robustness rules R1-R6 (`docs/method/robustness-rules.md`) | done in v0.6.3 |
-| ИСТ1 | Story view: `smd story paths`, `check`, `render`; record `story`; the invented case `cases/spectra_coffee/` | done in v0.6.3 |
+| AI on the boards | `ai: assists / performs` on roles and functions; `red_line`; hint `ai-decision-unanswered`; AI share line in `smd status` and the index | done in v0.6.1 |
+| Red lines | Structured red line `line` (corridor or yes/no, `since`/`until`, recovery) and `observed`; breach rule; hints for breach, expiry, pace; `docs/red-lines.md` | done in v0.6.1 |
+| Split hypotheses | Lettered part ids for split hypotheses (`H2a`, `H2b`) in the board and patch schemas | done in v0.6.2 |
+| Formal stance | Formal stance and robustness rules R1-R6 (`docs/method/robustness-rules.md`) | done in v0.6.3 |
+| Stories | Story view: `smd story paths`, `check`, `render`; record `story`; the invented case `cases/spectra_coffee/` | done in v0.6.3 |
 | Патчи | `set` on a relation by `from`, `to`, `kind`; `carries` shown in the renders | done in v0.6.3 |
-| Путь назад | Way back on adjoin moves: `move.return`, hint `move-return`; computability check in the qualification pass (dz02#l=11) | done in v0.6.4 |
-| АС2 | Task packs for async group work: `smd task check`, `render`, `diff`, `agenda`; schemas task_pack, task_answers, task_replies 0.1; procedures task-pack, task-diff (dz02#l=11, #l=15, #l=31) | done in v0.6.5 |
-| ДМ | Deal mode for a sale or transfer: positions and views, fact, line, range and bound items, map acceptance, the sealed price flag with a holder, ledger and run cap; `docs/deal-mode.md` (dz02#l=43, #l=47) | done in 0.7.0; signatures, per-position agendas and call titles in 0.7.1; consent and answers bindings and `smd deal verify` in 0.7.2  |
+| Путь назад | Way back on adjoin moves: `move.return`, hint `move-return`; computability check in the qualification pass | done in v0.6.4 |
+| Task packs | Task packs for async group work: `smd task check`, `render`, `diff`, `agenda`; schemas task_pack, task_answers, task_replies 0.1; procedures task-pack, task-diff | done in v0.6.5 |
+| Deal mode | Deal mode for a sale or transfer: positions and views, fact, line, range and bound items, map acceptance, the sealed price flag with a holder, ledger and run cap; `docs/deal-mode.md` | done in 0.7.0; signatures, per-position agendas and call titles in 0.7.1; consent and answers bindings and `smd deal verify` in 0.7.2  |
 
 ## Structural moves (Invention as a Structural Operation)
 
@@ -71,7 +71,7 @@ In the engine the moves generate and classify. They do not replace the SMD proce
 | 3 | Visionary tract, step "model from another reality": gamma. Choose a domain whose structure shares a substructure with the garland, and glue. Examples: medicine and healthy longevity; double entry, then national accounting standards, then professions | the AI visionary proposes 2-4 candidates per move; the validator rejects malformed ones before the group sees them |
 | 3 | Bridge into the big situation: re-specify. Change which links are admissible, e.g. a sale as an operation inside the life of a business instead of its end | same |
 | 3 | View of oneself: rescale. Object, ecosystem and market scales (Khaprov): one deal, a flow of deals, rules of the field | same |
-| 3 | Goals and positional construction: adjoin. Add the axis the current picture holds fixed, such as time, the observer or the scale. Each adjoin names its way back (`return`): what it changes in the old terms and what is lost (dz02#l=11; `docs/method/structural-moves.md`, "Way back") | same, plus the hint `move-return` |
+| 3 | Goals and positional construction: adjoin. Add the axis the current picture holds fixed, such as time, the observer or the scale. Each adjoin names its way back (`return`): what it changes in the old terms and what is lost (`docs/method/structural-moves.md`, "Way back") | same, plus the hint `move-return` |
 | 5 | Comparing the clean-room version with the earlier concept as two authors' module sets. Each shared element is classified as agreement, conflict, cross-refinement or cross-import (the negotiator in the paper's demo). Merge options are lock, fork, rebase, merge | `compare.py`: agreement, refinement, conflict, only in one set. Cross-import is not detected from wording alone; a qualification pass marks it |
 
 Limits taken from the paper:

@@ -1,5 +1,5 @@
 # G.P. Shchedrovitsky's scheme of organisation, leadership and management
-# (ОРУ) on four boards: gate Ш13 В, amended by Ш15 В after GP-T5 lectures 4-6
+# (ОРУ) on four boards, revised after GP-T5 lectures 4-6
 # (т. 5, 1988). Where G.P. texts of different periods disagree, the latest wins;
 # the earlier view is kept here as a note, not as a kind or hint:
 # - No forecast kind and no manage-without-forecast hint. GP-Guide5 ¶7 = GP-T4
@@ -16,14 +16,14 @@
 # - The relation «захват» (captures, GP-T5 pp. 226-227) replaces the draft
 #   encloses («матрёшка», GP-Guide2004 pdf 134); knows replaces the draft
 #   reflects, since GP-T5 p. 181 drops «принцип отражения».
-# Beer layer (gate Бир3 В): items from Stafford Beer, «Мозг фирмы» (Brain of
+# Beer layer: items from Stafford Beer, «Мозг фирмы» (Brain of
 # the Firm, 1972; М., 1993; BEER1972 in docs/method/sources.md), each marked
 # "Beer layer" below with its chapter: the flag vsm (field vsm_system) on
 # position and post, the kind algedonic_channel, the relations escalates and
 # filters, the hints single-node-metasystem, line-without-recovery and
-# absorbed-into-system-1; from gate Г2 В, the flag of_whole (field of_whole) on
-# model and the hints no-model-of-whole and model-of-whole-one-filler; from gate
-# Г5б Б, the field written on the same kinds (a written model passes
+# absorbed-into-system-1; the flag of_whole (field of_whole) on
+# model and the hints no-model-of-whole and model-of-whole-one-filler;
+# the field written on the same kinds (a written model passes
 # model-of-whole-one-filler by). The book has no System 3*; the inspection
 # channel of system 3 (Гл. 12) is not a kind here.
 # Format: docs/profiles.md; kinds and relations: docs/data-model.md.
@@ -88,9 +88,9 @@ kinds:
   - {id: programme, label: {ru: программы, en: programmes}, label_one: {ru: программа, en: programme}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
   - {id: means, label: {ru: средства, en: means}, label_one: {ru: средство, en: means}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
   - {id: functional_place, label: {ru: функциональные места, en: functional places}, label_one: {ru: функциональное место, en: functional place}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
-  # Beer layer (gate Г2 В): a model takes of_whole, true for the firm's model of
+  # Beer layer: a model takes of_whole, true for the firm's model of
   # itself and its environment, kept by system 4; the post or position that
-  # holds it `uses` it; written (gate Г5б Б), true when the model is written
+  # holds it `uses` it; written, true when the model is written
   # down and kept apart from the people (BEER1972 Гл. 13):
   # «Если бы такой модели не было, то высшее руководство не имело бы представления о том, какой фирмой оно управляет»
   - {id: model, label: {ru: модели, en: models}, label_one: {ru: модель, en: model}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false, of_whole: true}
@@ -153,7 +153,7 @@ relations:
   - {id: mechanism_of, label: {ru: механизм для, en: mechanism of}}
   # Beer layer: from an algedonic channel to the place that must act once the
   # recovery time has run out (BEER1972 Гл. 17); or from a function to the role
-  # that answers for it at a red line (gate ИИ1 Б)
+  # that answers for it at a red line
   - {id: escalates, label: {ru: сигнал наверх, en: escalates}}
   # Beer layer: what a place passes up to the place above (BEER1972 Гл. 7):
   # «фильтр как устройство для уменьшения разнообразия, сводящее многое к одному»
@@ -182,7 +182,7 @@ hints:
   - ai-drafts
   - ai-variants
   - no-new-scheme
-  # Gates Ш8-Ш12 (GP-Guide11 «Программа действий»; GP-T5)
+  # G.P.'s «Программа действий» (GP-Guide11; GP-T5)
   - object-from-inside
   - external-without-reflection
   - goal-without-breakdown
@@ -211,7 +211,7 @@ hints:
   - absorbed-into-system-1
   - no-model-of-whole
   - model-of-whole-one-filler
-  # AI on the boards, gate ИИ1 Б (validate/ai.py)
+  # AI on the boards (validate/ai.py)
   - ai-decision-unanswered
   - red-line-without-value
   - red-line-outlives-pace

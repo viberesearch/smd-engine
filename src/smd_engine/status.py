@@ -240,7 +240,7 @@ def _counts(data: dict[str, Any], lang: str) -> list[str]:
     ]
     if len(ranked) > SHOWN["kinds"]:
         shown.append(words["more"].format(n=len(ranked) - SHOWN["kinds"]))
-    # the AI share of the functions, only when an element has `ai` (gate ИИ1 Б)
+    # the AI share of the functions, only when an element has `ai`
     share = ai_share(data)
     return [
         f"## {words['counts']}: {lab['elements'].lower()} {len(elements)}",

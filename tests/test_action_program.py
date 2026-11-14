@@ -1,4 +1,4 @@
-"""Gates Ш8-Ш12: the fields and hints from G.P.'s «Программа действий»
+"""The fields and hints from G.P.'s «Программа действий»
 (GP-Guide11), read against т. 5 (GP-T5)."""
 
 from __future__ import annotations
@@ -99,7 +99,7 @@ def test_external_without_reflection(board2: dict[str, Any]) -> None:
         "(p-organiser) and the cycle names no reflexive exit: for G.P. the external "
         "position is taken after reflection (GP-Guide11 ¶35, ¶47; GP-T5 p. 150)"
     ]
-    # a reflexive position as the reflexive exit silences it too (gate Г5а Б)
+    # a reflexive position as the reflexive exit silences it too
     board2["elements"].append(
         {
             "id": "p-refl",

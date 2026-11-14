@@ -79,7 +79,7 @@ uv run smd apply cases/example/bakeries-c2.board.yaml cases/example/patches/bake
 - the red lines their observations breach, each with the dates of its breaches (`docs/red-lines.md`);
 - AI-voiced items waiting for a human sign-off: thesis variants (`ai_variant`), candidate moves, K and H drafted by an AI that are not closed or resolved;
 - the transitions;
-- the counts of elements per board (halves of the situation board apart) and per kind; when any element has `ai` (gate ИИ1 Б), one more line, «функции: выполняет ИИ n, ИИ помогает k, из m» ("functions: AI performs n, AI assists k, of m"): the functions by their effective `ai` (`docs/data-model.md`, Elements) and all functions. `smd index` prints the same line at the top of the page; neither prints it for a record with no `ai`.
+- the counts of elements per board (halves of the situation board apart) and per kind; when any element has `ai`, one more line, «функции: выполняет ИИ n, ИИ помогает k, из m» ("functions: AI performs n, AI assists k, of m"): the functions by their effective `ai` (`docs/data-model.md`, Elements) and all functions. `smd index` prints the same line at the top of the page; neither prints it for a record with no `ai`.
 
 Lists are cut to a fixed length and end in "and N more" (8 K, 5 hypotheses in testing, 8 verdicts, 5 untested, 5 transitions, 6 ids per waiting item, 8 kinds), one line per item. The page for the first case's cycle 5 (132 elements, 19 K, 40 hypotheses) is 46 lines. The labels come from the same `LABELS` tables as the other pages; `--lang ru` is the default.
 

@@ -13,7 +13,7 @@ outputs:
   - a proposed result for H (status, result, changes, artefacts, resolved_in)
   - proposed board changes, as a new cycle if the result changes the boards
   - a request for the accept_result sign-off
-sources: [SessionFlow frame 03 (Q4 hypothesis form), inter-module task form (what we test, what we do, what we get, confirmed or not, what it changes), GP1981 (realizability), method review 31.10.2026 (gates М1 В and Ф В; Lakatos's core and belt; Platt 1964, strong inference; Wilson 1927, the score interval)]
+sources: [SessionFlow frame 03 (Q4 hypothesis form), inter-module task form (what we test, what we do, what we get, confirmed or not, what it changes), GP1981 (realizability), method review 31.10.2026 (Lakatos's core and belt; Platt 1964, strong inference; Wilson 1927, the score interval)]
 ---
 
 # Field artefact to hypothesis result
@@ -26,7 +26,7 @@ If no human is available during the run, work in Proposal mode (`solo-session`, 
 
 ### 0.1 The six types and how each is read
 
-Each H has one `type`, and the type says what a field result can do to it (method review of 31.10, gate М1 В). Neither verification nor falsification alone fits every row: an estimate is measured with an interval, a probe of two or three interviews refutes nothing, and a design choice is not tested at all.
+Each H has one `type`, and the type says what a field result can do to it (method review of 31.10). Neither verification nor falsification alone fits every row: an estimate is measured with an interval, a probe of two or three interviews refutes nothing, and a design choice is not tested at all.
 
 | `type` | What it is | How it is read |
 |---|---|---|
@@ -93,4 +93,4 @@ uv run smd validate <record> <previous-record> --sources <manifest> --hints
 
 ## 5. Red lines from observations
 
-A red line is read from data, not proposed as a hypothesis result (gate КЛ1 В). For an element with `red_line: true` (or an algedonic channel) and a `line`, add each value the field artefact gives to its `observed`, as `{value, date, source}`: a number for a corridor (`min`, `max`), true or false for a yes/no (`expect`); `source` is the artefact's manifest id. Give one observation per date; observations before the line takes force (`since`, else the record's date) or after `until` are not read. The engine sorts the observations by date and reads each run of values outside the line from its first date to the next value inside it; a run still outside at the last observation runs to the record's date when that is later, and never past `until`. A run longer than the recovery time (`line.recovery_days`, else the channel's `recovery_time`; any run when neither is set) is a breach, and the hint `red-line-breach` gives its dates. Observations after `until`, or a record dated after it, give `red-line-expired`: the line has ended and the stakeholder renews or drops it. Report a breach with its dates and source in the reply; what follows from it (a K, a talk with the stakeholder, a sign-off) is the group's decision, as for a hypothesis result.
+A red line is read from data, not proposed as a hypothesis result. For an element with `red_line: true` (or an algedonic channel) and a `line`, add each value the field artefact gives to its `observed`, as `{value, date, source}`: a number for a corridor (`min`, `max`), true or false for a yes/no (`expect`); `source` is the artefact's manifest id. Give one observation per date; observations before the line takes force (`since`, else the record's date) or after `until` are not read. The engine sorts the observations by date and reads each run of values outside the line from its first date to the next value inside it; a run still outside at the last observation runs to the record's date when that is later, and never past `until`. A run longer than the recovery time (`line.recovery_days`, else the channel's `recovery_time`; any run when neither is set) is a breach, and the hint `red-line-breach` gives its dates. Observations after `until`, or a record dated after it, give `red-line-expired`: the line has ended and the stakeholder renews or drops it. Report a breach with its dates and source in the reply; what follows from it (a K, a talk with the stakeholder, a sign-off) is the group's decision, as for a hypothesis result.

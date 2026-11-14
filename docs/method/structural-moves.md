@@ -77,7 +77,7 @@ The compatibility predicate is a finite check: unique ownership, no dangling imp
 
 ### Way back
 
-Owner's request, 2 November 2026 (dz02#l=11). Adjoining dimensions makes a hard problem easy only when a map leads back to the original terms with a known loss. Three cases in mathematics and physics:
+The case owner's request. Adjoining dimensions makes a hard problem easy only when a map leads back to the original terms with a known loss. Three cases in mathematics and physics:
 - semidefinite relaxation: solve the lifted problem, then round the solution back to the original one, with a known bound on the loss;
 - Koopman embeddings: a nonlinear system is lifted to a linear one in more dimensions, and the result is read back on the original state;
 - the paper's own Newtonian-limit case: a candidate structure is kept only if it recovers the Newtonian limit, which is the map back to the old terms.

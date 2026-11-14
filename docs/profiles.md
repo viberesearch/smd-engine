@@ -72,7 +72,7 @@ Other meanings come from attributes, so a profile can name these kinds as it lik
 
 ## The management profile
 
-`management-four-boards` is G.P. Shchedrovitsky's scheme of organisation, leadership and management (ОРУ), gates Ш13 В and Ш15 В: the org-activity board `od` and the upper system of ОРУ `ot` on top, the apparatus of leadership `ap` and the managed polysystem `us` below, `ot` above `us` (GP-T5 p. 239: «Внизу идет естественный процесс изменения объекта, а вверху — процесс преобразования»). `ot` and `us` are flagged `object`. Example: `cases/example_ru/pekarni-oru-c1.board.yaml`. GP-T5 is т. 5 of the Archive (lectures of 1988); where G.P.'s texts of different periods disagree the latest wins, and the earlier view stays as a comment in the profile file, not as a kind or hint.
+`management-four-boards` is G.P. Shchedrovitsky's scheme of organisation, leadership and management (ОРУ): the org-activity board `od` and the upper system of ОРУ `ot` on top, the apparatus of leadership `ap` and the managed polysystem `us` below, `ot` above `us` (GP-T5 p. 239: «Внизу идет естественный процесс изменения объекта, а вверху — процесс преобразования»). `ot` and `us` are flagged `object`. Example: `cases/example_ru/pekarni-oru-c1.board.yaml`. GP-T5 is т. 5 of the Archive (lectures of 1988); where G.P.'s texts of different periods disagree the latest wins, and the earlier view stays as a comment in the profile file, not as a kind or hint.
 
 | Board | Kinds (G.P.'s terms; GP-T5 pages unless marked) |
 |---|---|
@@ -84,23 +84,23 @@ Other meanings come from attributes, so a profile can name these kinds as it lik
 
 Relations: the engine's, plus `organises`, `leads`, `manages` (pp. 169-175, 241-244), `subordinates` (from the superior place to the subordinate one, pp. 169, 242), `personal` (pp. 166, 224-225), `captures` («захват», pp. 226-227, 236), `knows` (retrospective and projective knowledge of the lower system, p. 241; not «отражение», which p. 181 drops), `contends` (politics: rival systems of ОРУ in a struggle for the capture of the object, an activity built over управление, pp. 225-229, 253), and between monosystems `parasitic`, `symbiotic`, `mechanism_of` (p. 208). A position fills a post by `belongs`.
 
-Hints: the classic set and those of gates Ш8-Ш12, plus the hints of this scheme (`docs/checks.md`). There is no `forecast` kind and no hint on management without a forecast: GP-Guide5 ¶7 (1981) has «Управлять без прогноза в принципе невозможно», but GP-T5 p. 251 calls forecasting in оргуправление a substitution by scientistic principles. «Управлять вообще можно только развитием» is G.P.'s own «очень смелая гипотеза» (p. 174); the profile states it here as a hypothesis and checks nothing by it.
+Hints: the classic set and those from G.P.'s «Программа действий», plus the hints of this scheme (`docs/checks.md`). There is no `forecast` kind and no hint on management without a forecast: GP-Guide5 ¶7 (1981) has «Управлять без прогноза в принципе невозможно», but GP-T5 p. 251 calls forecasting in оргуправление a substitution by scientistic principles. «Управлять вообще можно только развитием» is G.P.'s own «очень смелая гипотеза» (p. 174); the profile states it here as a hypothesis and checks nothing by it.
 
-**Beer layer** (gate Бир3 В). Items from Stafford Beer, «Мозг фирмы» (1972; М., 1993; BEER1972 in `docs/method/sources.md`), marked "Beer layer" in the profile file with the chapter each rests on. Beer's viable system model is a model source for the profile, not a reading of G.P.; the profile carries both and does not merge them. The book has no System 3\*, so there is no kind for it. Example: `cases/example_ru/pekarnya-holding-c1.board.yaml`, an owner-run bakery sold to a holding.
+**Beer layer**. Items from Stafford Beer, «Мозг фирмы» (1972; М., 1993; BEER1972 in `docs/method/sources.md`), marked "Beer layer" in the profile file with the chapter each rests on. Beer's viable system model is a model source for the profile, not a reading of G.P.; the profile carries both and does not merge them. The book has no System 3\*, so there is no kind for it. Example: `cases/example_ru/pekarnya-holding-c1.board.yaml`, an owner-run bakery sold to a holding.
 
 | Item | What it is | Beer |
 |---|---|---|
 | flag `vsm` on `position` and `post`; field `vsm_system` | the systems 1-5 a position or place fills, a list | Гл. 9-15; one person can be the firm, Гл. 9 |
 | kind `algedonic_channel` on `ot`, fields `threshold`, `recovery_time` (days) | an alarm path that bypasses the filters; a stakeholder's red line is recorded as one | Гл. 17 |
-| relation `escalates` | from an algedonic channel to the place that must act once the recovery time has run out, or from a function to the role that answers for it at a red line (gate ИИ1 Б) | Гл. 17 |
+| relation `escalates` | from an algedonic channel to the place that must act once the recovery time has run out, or from a function to the role that answers for it at a red line | Гл. 17 |
 | relation `filters` | what a place passes up to the place above | Гл. 7 |
 | hint `single-node-metasystem` | one filler fills systems 3, 4 and 5: the transfer will remove the metasystem with the person | Гл. 9, 13 |
 | hint `line-without-recovery` | a red line (an element with `red_line: true`, or an `algedonic_channel` with a `threshold` or a `line`) and no recovery time (`recovery_time` or `line.recovery_days`) or no escalation address: an `escalates` relation to a post, position or place for others, or, on a profile without `escalates`, a `flow` with `carries: information` to one. Enabled on all three profiles (robustness rule R6) | Гл. 17 |
 | hint `absorbed-into-system-1` | a place filling system 5 captures (`captures`) systems 4 and 5 of the business: it becomes part of the buyer's system 1, its name and identity at risk | Гл. 15 |
-| flag `of_whole` on `model`; field `of_whole` (gate Г2 В) | `true`: the firm's model of itself and its environment, the model system 4 keeps. The post or position that holds it `uses` it | Гл. 13 |
+| flag `of_whole` on `model`; field `of_whole` | `true`: the firm's model of itself and its environment, the model system 4 keeps. The post or position that holds it `uses` it | Гл. 13 |
 | hint `no-model-of-whole` | a post or position filling system 4 holds no model of the whole: no model with `of_whole: true` on the boards, or none that it, a position belonging to it, the post it belongs to or another position of that post `uses` | Гл. 13 |
 | hint `model-of-whole-one-filler` | a model of the whole held by one named filler: it leaves with the person at transfer. Not for a model with `written: true` | Гл. 13 |
-| field `written` on kinds flagged `of_whole` (gate Г5б Б) | `true`: the model is written down and kept apart from the people, so it stays when its holder leaves | Гл. 13 |
+| field `written` on kinds flagged `of_whole` | `true`: the model is written down and kept apart from the people, so it stays when its holder leaves | Гл. 13 |
 
 The lens `beer-viable-system` asks the questions whose answers fill these items.
 
@@ -119,7 +119,7 @@ A filter is a mapping of at least one of `kinds` (a list of kind ids), `board`, 
 
 A malformed profile is an error of every record that names it (`error: profile: <id>: ...`), and like a schema error it stops the checks of that record:
 - a section of the wrong type, a key outside the tables above (at the top, in a board, kind, reading step or filter), a flag other than `true` or `false`, `hints` other than a list of strings, `relations` other than a list of ids and `{id, label}` mappings;
-- a duplicate board, kind or reading step id; a missing kind of the table above; a kind without `label` or `label_one`, or one of them without `ru` and `en`; a `{ru, en}` label (the profile's `title`, a board's, template's, kind's or relation's `label`, a board's `short`, a kind's `label_one`) whose `ru` or `en` is empty or blank, or is not text (a number or `true`/`false`) (gate Г7д Б);
+- a duplicate board, kind or reading step id; a missing kind of the table above; a kind without `label` or `label_one`, or one of them without `ru` and `en`; a `{ru, en}` label (the profile's `title`, a board's, template's, kind's or relation's `label`, a board's `short`, a kind's `label_one`) whose `ru` or `en` is empty or blank, or is not text (a number or `true`/`false`);
 - no boards; `halves` other than `none` or a list of distinct halves; a board off the screen or overlapping another as drawn, a row whose boards do not overlap vertically, a `split` on a board without two halves or outside its region, a colour other than `#rrggbb`, a `screen` other than `regions` or `triangles`, a `triangles` screen with other than its three boards or with a board outside its part;
 - a `board_dense` other than a whole number > 0; a duplicate relation kind or hint id, a hint id the engine does not have, a relation kind outside the engine's without a label, a relation kind an enabled hint names and the profile lacks;
 - a `home` that is neither a board nor a template; a `shape` outside the list;

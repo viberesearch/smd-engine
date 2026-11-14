@@ -1,4 +1,4 @@
-"""Russian on the pages (gate Г5в, option Б): the Markdown digest's own words,
+"""Russian on the pages: the Markdown digest's own words,
 the move names, the kind in the page's element table, and a singular label per
 kind where one element's kind is named. The English output keeps its words."""
 

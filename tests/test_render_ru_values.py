@@ -1,4 +1,4 @@
-"""Russian words for the fixed values of a record (gate Г6, option Б): relation
+"""Russian words for the fixed values of a record: relation
 kinds, epistemic status, move status, frame state, record status, a thesis's
 voice, belt and kind, sign-off functions and the board of an element. The
 English pages keep the ids; ids in code spans and data stay as recorded."""
@@ -107,7 +107,7 @@ def test_page_element_table_names_the_board(c2: dict[str, Any]) -> None:
 def test_graph_details_panel_names_the_fixed_values(
     c2: dict[str, Any], tmp_path: Path
 ) -> None:
-    """Gate Г7а Б: the graph's details panel prints `words`, the fixed values
+    """The graph's details panel prints `words`, the fixed values
     in the language; the nodes keep the ids for graph.js and the vault."""
     nodes = {n["id"]: n for n in graph_model(c2, "ru")["nodes"]}
     assert nodes["T1"]["words"] == {"status": "Прозвучало в группе", "voice": "группа"}
@@ -127,7 +127,7 @@ def test_graph_details_panel_names_the_fixed_values(
 
 
 def test_graph_status_words_in_both_languages() -> None:
-    """Gate Г8а В: every status the schema allows for a thesis, a hypothesis
+    """Every status the schema allows for a thesis, a hypothesis
     and a K has a word in each language for the graph's details panel."""
     defs = load_schema("board_set")["$defs"]
     for group, field in STATUS_FIELDS.items():
