@@ -437,6 +437,7 @@
       "additionalProperties": false,
       "properties": {
         "version": {"type": "string"},
+        "date": {"type": "string", "format": "date", "description": "the date of the state: the date of the last patch applied; the record's date when absent"},
         "difficulty": {"type": "string", "description": "what failed in the previous cycle and triggered the reflexive exit"},
         "accepted": {"type": "array", "items": {"type": "string"}},
         "open": {"type": "array", "items": {"type": "string"}},

@@ -1,7 +1,7 @@
 ---
 id: khaprov-levels
 title: Seven levels of management complexity and three kinds of complexity
-version: 0.2.2
+version: 0.2.4
 source: "Khaprov, expert lecture on the entrepreneur as organizer of complexity, program day 4, read through a local digest of the automatic transcript and the Q&A file (digest sections 1, 2.1-2.3, 2.5, 4, Q&A 1-2 and 10; the digest is not in the repo); Khaprov in the text below means that lecture"
 route: smd
 offered_by: [positional-construction, functional-plan]
@@ -66,12 +66,12 @@ Systems of systems (the third block of the lecture): at the technological order 
 
 ## Diagonal: the seven levels and the six tiers of a business (AI draft)
 
-**AI draft**, from a working session of 29.10.2026; not Khaprov's and not yet accepted by the methodologist. Khaprov gives no tiers of a business. The six tiers are the case group's scheme of a business (OST): 1 замысел (intent of each position regarding the business; the owner's is the controlling one), 2 модель бизнеса (business model), 3 юридическое лицо (business entity: rights, obligations, property), 4 продукт (product), 5 процесс (process), 6 организация (organisation). The diagonal says at which level of complexity a change of each tier is decided. It is the engine's reading **(own extrapolation)**.
+**AI draft**, from a working session of 29.10.2026; not Khaprov's and not yet accepted by the methodologist. Khaprov gives no tiers of a business. The six tiers are the case group's scheme of a business (OST): 1 намерение (intent of each position regarding the business; the owner's is the controlling instance, «замысел собственника»), 2 модель бизнеса (business model), 3 юридическое лицо (business entity: rights, obligations, property), 4 продукт (product), 5 процесс (process), 6 организация (organisation). The diagonal says at which level of complexity a change of each tier is decided. It is the engine's reading **(own extrapolation)**.
 
 | Level | Tier of a business | Where it goes in a record |
 |---|---|---|
 | 7 ontology | none: there is no seventh tier. Ontology is the frame of tier 1, recorded as an ontology record | the `ontology` record of the case (`object`, `valid_for`, `lives_in`, `tempos`, `horizon`, `covers`; lens `khaprov-ontology`) |
-| 6 culture, axiology | 1 замысел: the stated purpose and values of each position regarding the business. Culture as lived is tier 6 организация, not tier 1 (case owner 09.11.2026) | an element tagged with tier 1 when the case has a tier taxonomy, `pace` in years; a record of culture as lived is tagged tier 6 |
+| 6 culture, axiology | 1 намерение: the stated purpose and values of each position regarding the business. Culture as lived is tier 6 организация, not tier 1 (case owner 09.11.2026) | an element tagged with tier 1 when the case has a tier taxonomy, `pace` in years; a record of culture as lived is tagged tier 6 |
 | 5 politics | 2 модель бизнеса, 3 юридическое лицо | as above, tiers 2 and 3 |
 | 4 strategy | 2 модель бизнеса, 3 юридическое лицо | as above, tiers 2 and 3 |
 | 3 programs | 4 продукт | as above, tier 4 |

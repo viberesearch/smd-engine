@@ -619,6 +619,19 @@ def board_text(
     return label + (f" / {LABELS[lang][half]}" if half else "")
 
 
+def state_cycle(data: dict[str, Any]) -> str:
+    """The cycle a header names: `state.version` when set (a patched board is at
+    5.31, not 5), else the record's cycle."""
+    version = (data.get("state") or {}).get("version")
+    return str(version) if version else str(data["cycle"])
+
+
+def state_date(data: dict[str, Any]) -> Any:
+    """The date a header names: `state.date` when set (the date of the last
+    patch applied), else the record's date."""
+    return (data.get("state") or {}).get("date") or data.get("date")
+
+
 def title_line(data: dict[str, Any], lang: str = "ru") -> str:
     """The record's title and, when `state.version` is set, its cycle: `title · цикл 0.2`."""
     version = (data.get("state") or {}).get("version")

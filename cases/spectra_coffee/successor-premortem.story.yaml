@@ -6,7 +6,7 @@ schema_version: "0.1"
 id: spectra-successor-premortem
 title: "Вымышленный пример: премортем для будущего управляющего «Спектры Кофе», черновик ИИ"
 boards:
-  - {id: spectra-coffee-c1, version: "1.0.2", sha256: d82b1a87cc3bda9e88ae003f9e7e5a90fc48252040191154501aa6c069d08928}
+  - {id: spectra-coffee-c1, version: "1.0.3", sha256: 38217d92a7e923a824aa32caa99d404fe70db996e3921cedbe597c28893dc136}
 audience: place-successor
 protagonist: place-successor
 form: premortem

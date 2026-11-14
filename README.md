@@ -14,7 +14,7 @@ New here? Start with [docs/first-board.md](docs/first-board.md), a walkthrough f
 
 The default screen is the three-board screen of the MIPT program "Третья ступень" (org-activity, object and situation boards). A profile can lay out other boards: `classic-two-boards` is the classic org-activity and object-ontological pair. Terms that belong to the program and not to the classic method are marked as such in `roles/README.md`.
 
-Version 0.7.7 (`pyproject.toml`), schema 0.3. Python 3.14. The engine proposes and checks; a human decides, by sign-offs that each state a function.
+Version 0.7.8 (`pyproject.toml`), schema 0.3. Python 3.14. The engine proposes and checks; a human decides, by sign-offs that each state a function.
 
 ## Install
 
@@ -125,7 +125,7 @@ A real case lives in the repository of its object of thinking; this repository h
 It runs the engine without a local copy, pinned to a release, for example in CI:
 
 ```bash
-uvx --from git+https://github.com/viberesearch/smd-engine@v0.7.7 smd validate . --sources sources.yaml --strict
+uvx --from git+https://github.com/viberesearch/smd-engine@v0.7.8 smd validate . --sources sources.yaml --strict
 ```
 
 Generated drawings (`smd publish`) are build output and are not committed. Records of an older schema are moved with `smd migrate`.

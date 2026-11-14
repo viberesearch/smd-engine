@@ -60,7 +60,8 @@ def apply_patch(board: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
     """The board with the patch applied; board is not changed.
 
     Applies add, set, board_notes, remove, sources, state and title in that
-    order, then sets state.version and appends the patch id to `applied`.
+    order, then sets state.version, sets state.date to the patch's date when it
+    has one, and appends the patch id to `applied`.
     `set` and `remove` address a transition by its number `n` as it is after
     `add`, before this patch renumbers; `set` also addresses a relation by its
     `from`, `to` and `kind`. Raises PatchError for a patch made for
@@ -125,10 +126,24 @@ def apply_patch(board: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
     if "title" in patch:
         new["title"] = patch["title"]
     new.setdefault("state", {})["version"] = str(patch["version"])
+    if patch.get("date"):
+        new["state"] = _with_date(new["state"], str(patch["date"]))
     if "applied" not in new:
         new = _with_applied(new)
     new["applied"].append(patch["id"])
     return new
+
+
+def _with_date(state: dict[str, Any], date: str) -> dict[str, Any]:
+    """The state with `date` set; a new key is placed after `version`."""
+    if "date" in state:
+        return {**state, "date": date}
+    out: dict[str, Any] = {}
+    for key, value in state.items():
+        out[key] = value
+        if key == "version":
+            out["date"] = date
+    return out
 
 
 def _with_boards(board: dict[str, Any]) -> dict[str, Any]:

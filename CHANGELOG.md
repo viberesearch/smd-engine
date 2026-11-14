@@ -2,6 +2,14 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.8 - 2026-11-14
+
+The header of a patched board names its current state, and tier 1 has its Russian name «намерение». Schema 0.3 gains an optional field; every record, patch, pack and ledger of 0.7.7 loads as before.
+
+- `smd apply` sets `state.date` to the patch's `date` when the patch has one; a new `date` key goes after `state.version`. The board schema takes the optional `state.date` (a date, like the other dates of a record). The result stays deterministic and reads back byte for byte.
+- The header of the screen (SVG, also `--light` and the frames) and of the Markdown digest names the cycle by `state.version` when it is set and gives `state.date` when it is set: a board patched to 5.31 on 14 November shows `цикл 5.31 · черновик · 2026-11-14`, not the cycle number and the date the record was made. A record without `state.version` and `state.date` renders byte for byte as in 0.7.7 (`tests/test_render_header.py` pins every example board).
+- Tier 1 is «намерение» / "intent": the intent of every position regarding the business. «Замысел» names only the controlling instance, the owner's (or founder's), «замысел собственника». The example case `spectra_coffee` (taxonomy, board 1.0.3 and its stories), `docs/data-model.md`, lens `khaprov-levels` 0.2.4, procedure `stakeholder-ontology` 0.2.1 and the case's README say so; the 0.7.7 entry below records the earlier name.
+
 ## 0.7.7 - 2026-11-09
 
 The meanings of the six tiers in the examples, a lens and a procedure (the case owner, 9 November 2026). No code change in behaviour; schema 0.3 and every record, pack and ledger of 0.7.6 load as before.

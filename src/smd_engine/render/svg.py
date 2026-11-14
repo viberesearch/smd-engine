@@ -27,6 +27,8 @@ from smd_engine.render.text import (
     MOVE_NAMES,
     board_text,
     esc,
+    state_cycle,
+    state_date,
     text_width,
     value_word,
     wrap,
@@ -725,9 +727,9 @@ def render_svg(
         str(v)
         for v in (
             data.get("case"),
-            f"{lab['cycle']} {data['cycle']}",
+            f"{lab['cycle']} {state_cycle(data)}",
             value_word("record_status", data["status"], lang),
-            data.get("date"),
+            state_date(data),
         )
         if v
     )

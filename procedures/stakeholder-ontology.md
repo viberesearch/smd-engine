@@ -2,7 +2,7 @@
 id: stakeholder-ontology
 title: Stakeholder ontology in the position's own words
 step: 3
-version: 0.2.0
+version: 0.2.1
 role: игротехник
 profile: any
 inputs:
@@ -195,7 +195,7 @@ Write the translation as one element of kind `concept` on the object board (`oo`
 | The owner set apart from the stakeholders | "owner and stakeholder ontologies" as two kinds | the owner is one of the stakeholders; the Owner Ontology is the stakeholder ontology of the owner position; every position's ontology and intent are its tier-1 content, the owner's intent being the controlling one |
 | A seventh tier | the Owner Ontology written as a new tier or a new row of a six-tier table; Khaprov's seventh level of his complexity pyramid read as a seventh tier | a stakeholder ontology is tier-1 content, next to its position's intent: tag it with tier 1 |
 | Ontology and intent merged | the record's object states what the position wants to achieve | the ontology says in what terms the questions are asked; the intent says which questions; both are tier 1, recorded apart (section 3a) |
-| Tier 1 for the owner only | other positions' aims recorded outside the tiers, or the owner's intent called the tier | tier 1 is the intent of every position; the owner's is the controlling instance; the owner's control is a tier-3 field |
+| Tier 1 for the owner only | other positions' aims recorded outside the tiers, or the owner's intent called the tier | tier 1 is the intent («намерение») of every position; the owner's is the controlling instance, «замысел собственника»; «замысел» names only that instance; the owner's control is a tier-3 field |
 | A business parameter at tier 1 | a cap-table share, a price or a headcount written as the position's intent | tier 1 holds parameters of the position only; a parameter in the business's records goes to its field's tier |
 | Translation inside the elicitation | questions asked in tier terms; tier names in the holder's answers | ask in the holder's words; translate in section 5 |
 | Translation with no losses | a translation row with an empty or "none" loss column and no answer from the holder | name the loss or cite the holder's answer that there is none |

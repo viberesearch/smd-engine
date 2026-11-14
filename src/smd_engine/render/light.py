@@ -57,7 +57,9 @@ def lighten(data: dict[str, Any]) -> dict[str, Any]:
     ]
     if out.get("state"):
         out["state"] = {
-            k: v for k, v in out["state"].items() if k in ("version", "next_move")
+            k: v
+            for k, v in out["state"].items()
+            if k in ("version", "date", "next_move")
         }
     for q in out.get("qualifications", []):
         if "targets" in q:

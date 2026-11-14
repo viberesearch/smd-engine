@@ -402,3 +402,34 @@ def test_the_schema_checks_a_relation_entry(
         yaml.safe_dump(patch(set=[{"id": "gap-risk", "kind": "gap"}])), "utf-8"
     )
     assert main(["apply", board, str(given), "-o", str(out)]) == 0
+
+
+def test_apply_sets_the_state_date_to_the_patch_date(board2: dict[str, Any]) -> None:
+    new = apply_patch(board2, patch(date="2026-03-14"))
+    assert list(new["state"])[:2] == ["version", "date"]
+    assert new["state"]["date"] == "2026-03-14" and errors(new) == []
+    later = apply_patch(new, patch(id="bakeries-c2-10", date="2026-03-20"))
+    assert later["state"]["date"] == "2026-03-20"
+    # A patch without a date leaves the state date as it is.
+    assert "date" not in apply_patch(board2, patch())["state"]
+    kept = apply_patch(new, patch(id="bakeries-c2-10"))
+    assert kept["state"]["date"] == "2026-03-14"
+
+
+def test_the_schema_takes_a_state_date(board2: dict[str, Any]) -> None:
+    board2["state"]["date"] = "2026-03-14"
+    assert errors(board2) == []
+    board2["state"]["date"] = "14.03.2026"
+    assert [f.ref for f in errors(board2)] == ["state/date"]
+
+
+def test_apply_with_a_date_is_reproducible(tmp_path: Path) -> None:
+    board = str(EXAMPLE / "bakeries-c2.board.yaml")
+    first, second = tmp_path / "1.board.yaml", tmp_path / "2.board.yaml"
+    assert main(["apply", board, str(PATCH), "-o", str(first)]) == 0
+    assert main(["apply", board, str(PATCH), "-o", str(second)]) == 0
+    assert first.read_bytes() == second.read_bytes()
+    state = load_record(first)["state"]
+    assert state["version"] == "0.2.1" and state["date"] == "2026-01-18"
+    # The written board reads back and writes the same bytes.
+    assert dump_record(load_record(first)) == first.read_text("utf-8")

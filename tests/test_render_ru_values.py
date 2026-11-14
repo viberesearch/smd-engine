@@ -71,11 +71,12 @@ def test_frame_state() -> None:
 
 
 def test_record_status(c2: dict[str, Any]) -> None:
-    assert "· цикл 2 · черновик ·" in render_markdown(c2, "ru")
-    assert "ЦИКЛ 2 · ЧЕРНОВИК" in render_svg(c2, "ru")
+    # The header names state.version 0.2, not the bare cycle 2.
+    assert "· цикл 0.2 · черновик ·" in render_markdown(c2, "ru")
+    assert "ЦИКЛ 0.2 · ЧЕРНОВИК" in render_svg(c2, "ru")
     c2["status"] = "verified"
-    assert "· цикл 2 · сверено ·" in render_markdown(c2, "ru")
-    assert "· cycle 2 · verified ·" in render_markdown(c2, "en")
+    assert "· цикл 0.2 · сверено ·" in render_markdown(c2, "ru")
+    assert "· cycle 0.2 · verified ·" in render_markdown(c2, "en")
 
 
 def test_thesis_voice_belt_and_kind(c2: dict[str, Any]) -> None:

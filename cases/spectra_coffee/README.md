@@ -37,7 +37,7 @@ The six tiers of the OST ontology (intent, business model, business entity, prod
 
 | Tier | What the specification has | What this case adds |
 |---|---|---|
-| 1 intent (of each position; here the founder's, the controlling one) | nothing. The mission and values in the identity file are the shop's declared mission, not the owner's programme | the goal `goal-handover`, the founder's red line, the shareable ontology `O1` |
+| 1 intent, «намерение» (of each position; here the founder's is the controlling instance, «замысел собственника») | nothing. The mission and values in the identity file are the shop's declared mission, not the owner's programme | the goal `goal-handover`, the founder's red line, the shareable ontology `O1` |
 | 2 business model | L0 (target cohort, desired perception), prices and margins of L3 | `m-model`, an unchecked revenue estimate, `fact-price` |
 | 3 business entity | nothing about the legal person. Supplier and sourcing requirements (L4, L5) touch contracts | trademark held by the founder, lease with a change-of-control consent, the buyer and the bank |
 | 4 product | L3 product specifications (6 items; their cost and price are tier 2) | `fn-shot`, `fact-spec` |

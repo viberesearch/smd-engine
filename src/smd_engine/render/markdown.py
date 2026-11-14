@@ -13,6 +13,8 @@ from smd_engine.render.text import (
     element_parts,
     field_lines,
     hypothesis_parts,
+    state_cycle,
+    state_date,
     value_word,
 )
 
@@ -82,13 +84,13 @@ def render_markdown(data: dict[str, Any], lang: str = "ru") -> str:
     out = [f"# {data['title']}", ""]
     meta = [
         f"id `{data['id']}`",
-        f"{lab['cycle']} {data['cycle']}",
+        f"{lab['cycle']} {state_cycle(data)}",
         value_word("record_status", data["status"], lang),
     ]
     if data.get("revises"):
         meta.append(f"{words['revises']} `{data['revises']}`")
-    if data.get("date"):
-        meta.append(data["date"])
+    if state_date(data):
+        meta.append(state_date(data))
     out += [" · ".join(meta), ""]
     # one section per board of the profile, or per half
     profile = profile_of(data)
