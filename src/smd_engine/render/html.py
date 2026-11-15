@@ -76,10 +76,14 @@ def _table(title: str, cols: list[str], rows: list[list[str]]) -> str:
 
 
 def render_html(
-    data: dict[str, Any], lang: str = "ru", screen: dict[str, Any] | None = None
+    data: dict[str, Any],
+    lang: str = "ru",
+    screen: dict[str, Any] | None = None,
+    public: bool = False,
 ) -> str:
     """The page; `screen` draws a different view of the record (the lighter
-    screen) above the full tables."""
+    screen) above the full tables; `public` gives the screen the header of the
+    public profile (`render_svg`)."""
     lab = LABELS[lang]
     profile = profile_of(data)
     rows_k = "".join(
@@ -170,7 +174,7 @@ def render_html(
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         f'<meta name="viewport" content="width=device-width, initial-scale=1">'
         f"<title>{esc(data['title'])}</title><style>{CSS}</style></head><body><main>"
-        f"{render_svg(screen or data, lang)}{k_table}{theses}{hypotheses}{ontology}{signoffs}"
+        f"{render_svg(screen or data, lang, public=public)}{k_table}{theses}{hypotheses}{ontology}{signoffs}"
         f"<h2>{esc(lab['elements'])}</h2><table><tr>{_head(lab['el_columns'])}</tr>"
         f"{rows_e}</table>{details}</main></body></html>\n"
     )

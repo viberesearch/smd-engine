@@ -62,6 +62,12 @@ RENDERERS: dict[str, Callable[[dict[str, Any], str], str]] = {
     "mermaid": render_mermaid,
     "sessionflow": render_sessionflow,
 }
+# the formats that draw the board, and so take the public header (`--public`)
+PUBLIC_RENDERERS: dict[str, Callable[..., str]] = {
+    "svg": render_svg,
+    "html": render_html,
+}
+PUBLIC_FORMATS = tuple(PUBLIC_RENDERERS)
 
 
 def _load_manifest(path: Path) -> dict[str, Any]:
@@ -201,9 +207,17 @@ def cmd_render(args: argparse.Namespace) -> int:
         for f in findings:
             print(f, file=sys.stderr)
         return 1
+    if args.public and args.format not in PUBLIC_FORMATS:
+        print(f"--public draws {' and '.join(PUBLIC_FORMATS)} only", file=sys.stderr)
+        return 2
     try:
         if args.light and args.format == "html":
-            text = render_html(data, args.lang, screen=lighten(data))
+            text = render_html(
+                data, args.lang, screen=lighten(data), public=args.public
+            )
+        elif args.public:
+            screen = lighten(data) if args.light else data
+            text = PUBLIC_RENDERERS[args.format](screen, args.lang, public=True)
         else:
             screen = lighten(data) if args.light else data
             text = RENDERERS[args.format](screen, args.lang)
@@ -267,7 +281,7 @@ def cmd_frames(args: argparse.Namespace) -> int:
             )
         elif missing:
             print(f"drafted, not in notes: {', '.join(missing)}", file=sys.stderr)
-    text = render_frames_html(frames, args.lang)
+    text = render_frames_html(frames, args.lang, args.public)
     if args.output:
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
         Path(args.output).write_text(text, encoding="utf-8")

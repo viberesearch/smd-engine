@@ -27,8 +27,7 @@ from smd_engine.render.text import (
     MOVE_NAMES,
     board_text,
     esc,
-    state_cycle,
-    state_date,
+    header_line,
     text_width,
     value_word,
     wrap,
@@ -577,13 +576,15 @@ def render_svg(
     focus: set[str] | None = None,
     layers: frozenset[str] = LAYERS,
     board: str | None = None,
+    public: bool = False,
 ) -> str:
     """Draw the screen. `show` limits the elements drawn, `focus` rings the ones
     a frame adds and dims the rest, `layers` picks transitions, K badges and the
     legend, `board` (od, oo, s, s.small, s.big) cuts the screen to one board or
     half. Placement is
     always computed on the whole record, so a subset keeps the positions it has
-    on the full screen."""
+    on the full screen. `public` gives the header of the public profile: version
+    and date above the title, no case id and no record status."""
     lab = LABELS[lang]
     profile = profile_of(data)
     geo, boxes = plan(data, 960)
@@ -723,16 +724,7 @@ def render_svg(
         legend, height = _legend(data, lang, bottom + 24)
     else:
         legend, height = "", bottom + 24
-    subtitle = " · ".join(
-        str(v)
-        for v in (
-            data.get("case"),
-            f"{lab['cycle']} {state_cycle(data)}",
-            value_word("record_status", data["status"], lang),
-            state_date(data),
-        )
-        if v
-    )
+    subtitle = header_line(data, lang, public)
     head = _txt(
         40, 42, subtitle.upper(), 13, fill=NAVY, font_weight="600", letter_spacing="2"
     ) + _txt(40, 78, data["title"], 26, font_weight="700", fill="#111")

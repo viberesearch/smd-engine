@@ -2,6 +2,14 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.11 - 2026-11-15
+
+A public render profile for boards shown to third parties. Schema 0.3 and every record, patch, pack and ledger of 0.7.10 load as before; without the new flag every command writes byte for byte what 0.7.10 wrote.
+
+- `--public` on `smd render` (`--format svg` or `html`, also with `--light`), `smd frames` (also `--zoom`, `--light`, `--by cycle`) and `smd publish`. The screen's first line gives the version and the date above the title, `ВЕРСИЯ 5.33 · 2026-11-15`, instead of the case id, the cycle, the record status and the date; the frames page's title is `title · версия 5.33 · 2026-11-15`. The version is `state.version`, else the cycle; the date is `state.date`, else the record's date. The record is not changed: a draft stays a draft, and `validate` and `status` still say so.
+- With `publish`, the flag applies to the two frames pages and the page `<id>.html`; the index and the graph keep their headers. `render --public` with another format exits 2.
+- `render/text.py`: `header_line` builds the screen's first line in both profiles, `public_version` the public words, and `title_line` takes `public`; `LABELS` has `version` («версия», "version"). `tests/test_render_public.py` checks the public header of `render` and `frames` and that the default output is unchanged.
+
 ## 0.7.10 - 2026-11-14
 
 Two leftovers of case material are removed from public text. No code change in behaviour; schema 0.3 and every record, pack and ledger of 0.7.9 load as before.

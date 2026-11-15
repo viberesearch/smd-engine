@@ -193,8 +193,8 @@ def cmd_publish(args: argparse.Namespace) -> int:
         print(f"drafted, not in notes: {', '.join(missing)}", file=sys.stderr)
     screen = lighten(data) if args.light else None
     pages = {
-        f"{name}_frames.html": render_frames_html(reading, args.lang),
-        f"{name}_cycle_frames.html": render_frames_html(cycles, args.lang),
+        f"{name}_frames.html": render_frames_html(reading, args.lang, args.public),
+        f"{name}_cycle_frames.html": render_frames_html(cycles, args.lang, args.public),
         # links relative to the bundle folder, so that it can be moved or sent
         f"{name}_index.html": render_index(
             data,
@@ -205,7 +205,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
             base=Path(args.out),
         ),
         f"{name}_graph.html": render_graph_html(data, args.lang, manifest),
-        f"{name}.html": render_html(data, args.lang, screen=screen),
+        f"{name}.html": render_html(data, args.lang, screen=screen, public=args.public),
     }
     out = Path(args.out)
     out.mkdir(parents=True, exist_ok=True)

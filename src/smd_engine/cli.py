@@ -91,6 +91,12 @@ def build_parser() -> argparse.ArgumentParser:
         action="store_true",
         help="lighter screen: facts, signals, notes, candidate moves and refers links off",
     )
+    r.add_argument(
+        "--public",
+        action="store_true",
+        help="header for third parties (svg, html): title, version and date; "
+        "no case id, no record status; the record is not changed",
+    )
     r.add_argument("-o", "--output")
     r.set_defaults(func=cmd_render)
 
@@ -116,6 +122,12 @@ def build_parser() -> argparse.ArgumentParser:
         "--write-notes",
         action="store_true",
         help="write the notes file: texts kept from it, the rest drafted",
+    )
+    fr.add_argument(
+        "--public",
+        action="store_true",
+        help="header for third parties: title, version and date; no case id, "
+        "no record status; the record is not changed",
     )
     fr.add_argument("-o", "--output")
     fr.set_defaults(func=cmd_frames)
@@ -247,6 +259,12 @@ def build_parser() -> argparse.ArgumentParser:
     pb.add_argument("--lang", choices=["ru", "en"], default="ru")
     pb.add_argument("--light", action="store_true", help="as in frames and render")
     pb.add_argument("--zoom", action="store_true", help="as in frames")
+    pb.add_argument(
+        "--public",
+        action="store_true",
+        help="as in frames, for the frames pages and the page; the index and the "
+        "graph keep their headers",
+    )
     pb.add_argument("--notes", help="Markdown texts per frame, as in frames")
     pb.add_argument("--archive", help="folder with source files, as in index")
     pb.add_argument(

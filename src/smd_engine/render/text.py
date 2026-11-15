@@ -23,6 +23,7 @@ LABELS: dict[str, dict[str, Any]] = {
         "small": "малая",
         "big": "большая",
         "cycle": "цикл",
+        "version": "версия",
         "transitions": "Переходы",
         "qualifications": "Квалификации",
         "lineage": "жёлтым — элементы с происхождением",
@@ -308,6 +309,7 @@ LABELS: dict[str, dict[str, Any]] = {
         "small": "small",
         "big": "big",
         "cycle": "cycle",
+        "version": "version",
         "transitions": "Transitions",
         "qualifications": "Qualifications",
         "lineage": "yellow: elements with a lineage tag",
@@ -632,8 +634,39 @@ def state_date(data: dict[str, Any]) -> Any:
     return (data.get("state") or {}).get("date") or data.get("date")
 
 
-def title_line(data: dict[str, Any], lang: str = "ru") -> str:
-    """The record's title and, when `state.version` is set, its cycle: `title · цикл 0.2`."""
+def public_version(data: dict[str, Any], lang: str = "ru") -> str:
+    """The public profile's words for the board's state, `версия 2.31 · 2026-03-14`:
+    the version (`state.version`, else the cycle) and the date when there is one;
+    no case id and no record status."""
+    words = [f"{LABELS[lang]['version']} {state_cycle(data)}", state_date(data)]
+    return " · ".join(str(w) for w in words if w)
+
+
+def header_line(data: dict[str, Any], lang: str = "ru", public: bool = False) -> str:
+    """The screen's first line, above the title: case, cycle, record status and
+    date (`example-bakeries · цикл 2.31 · черновик · 2026-03-14` before upper
+    case); with
+    `public`, only the version and the date. The record is not changed."""
+    if public:
+        return public_version(data, lang)
+    return " · ".join(
+        str(v)
+        for v in (
+            data.get("case"),
+            f"{LABELS[lang]['cycle']} {state_cycle(data)}",
+            value_word("record_status", data["status"], lang),
+            state_date(data),
+        )
+        if v
+    )
+
+
+def title_line(data: dict[str, Any], lang: str = "ru", public: bool = False) -> str:
+    """The record's title and, when `state.version` is set, its cycle: `title · цикл 0.2`.
+    With `public`, the title, the version and the date: `title · версия 0.2 · 2026-03-14`.
+    """
+    if public:
+        return f"{data['title']} · {public_version(data, lang)}"
     version = (data.get("state") or {}).get("version")
     if not version:
         return str(data["title"])

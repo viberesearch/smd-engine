@@ -166,14 +166,19 @@ def _switches(frames: list[Frame], lang: str) -> str:
     return f'<span class="sw">{buttons}</span>' if buttons else ""
 
 
-def render_frames_html(frames: list[Frame], lang: str = "ru") -> str:
+def render_frames_html(
+    frames: list[Frame], lang: str = "ru", public: bool = False
+) -> str:
+    """The page of the frames; `public` gives its title and each screen the
+    header of the public profile: title, version and date, no case id and no
+    record status."""
     st = STEPS[lang]
-    title = title_line(frames[-1].record, lang) if frames else ""
+    title = title_line(frames[-1].record, lang, public) if frames else ""
     sections = []
     for n, f in enumerate(frames, 1):
-        svg = render_svg(f.record, lang, f.show, f.focus, f.layers, f.board).replace(
-            DEFS, ""
-        )
+        svg = render_svg(
+            f.record, lang, f.show, f.focus, f.layers, f.board, public
+        ).replace(DEFS, "")
         sections.append(
             f'<section id="{esc(f.id)}" data-record="{esc(f.record["id"])}"><h2>{_map(f)}'
             f"<span>{esc(f.title)} <small>{n} / {len(frames)}</small></span></h2>"
