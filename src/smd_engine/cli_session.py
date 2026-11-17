@@ -203,6 +203,7 @@ def cmd_publish(args: argparse.Namespace) -> int:
             manifest,
             Path(args.archive) if args.archive else None,
             base=Path(args.out),
+            public=args.public,
         ),
         f"{name}_graph.html": render_graph_html(data, args.lang, manifest),
         f"{name}.html": render_html(data, args.lang, screen=screen, public=args.public),

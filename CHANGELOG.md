@@ -2,6 +2,13 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.12 - 2026-11-17
+
+The index page of a public bundle no longer names the record id in its browser title. Schema 0.3 and every record, patch, pack and ledger of 0.7.11 load as before; without `--public` every command writes byte for byte what 0.7.11 wrote.
+
+- `smd publish --public`: the `<title>` of `<id>_index.html` is `title: указатель` (`title: index`) instead of `<id>: указатель`. The index page's header line, the graph page and the bundle's file names are unchanged.
+- `render/index.py`: `render_index` takes `public`. `tests/test_render_public.py` checks both titles.
+
 ## 0.7.11 - 2026-11-15
 
 A public render profile for boards shown to third parties. Schema 0.3 and every record, patch, pack and ledger of 0.7.10 load as before; without the new flag every command writes byte for byte what 0.7.10 wrote.

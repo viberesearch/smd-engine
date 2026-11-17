@@ -96,8 +96,10 @@ class _Index:
         record: Path,
         archive: Path | None,
         base: Path | None = None,
+        public: bool = False,
     ) -> None:
         self.data, self.lang, self.record, self.base = data, lang, record, base
+        self.public = public
         self.lab = LABELS[lang]
         self.idx = self.lab["index"]
         self.lines = record.read_text(encoding="utf-8").splitlines()
@@ -403,10 +405,12 @@ class _Index:
         # top of the page body (the sticky header keeps its height)
         share = ai_share(self.data)
         ai = f"<p>{esc(ai_text(share, self.lang))}</p>" if share else ""
+        # the browser tab: the record id, or in the public profile the board title
+        name = self.data["title"] if self.public else self.data["id"]
         return (
             f'<!doctype html><html lang="{self.lang}"><head><meta charset="utf-8">'
             '<meta name="viewport" content="width=device-width,initial-scale=1">'
-            f"<title>{esc(self.data['id'])}: {esc(self.idx['suffix'])}</title>"
+            f"<title>{esc(name)}: {esc(self.idx['suffix'])}</title>"
             f"<style>{CSS}</style></head><body><header><h1>{esc(title)}</h1>"
             f"<div>{esc(self.idx['file'])}: {record}. "
             f"{esc(hint)} {nav}</div></header>"
@@ -421,9 +425,11 @@ def render_index(
     manifest: dict[str, Any] | None = None,
     archive: Path | None = None,
     base: Path | None = None,
+    public: bool = False,
 ) -> str:
     """One page listing every item of the record with its YAML line. A cited source is
     linked to its file only when `archive` holds a file of that name; otherwise the
     cite is followed by the source title. With `base`, the folder the page goes to,
-    links to local files are relative to it (see the module docstring)."""
-    return _Index(data, lang, manifest, record, archive, base).page()
+    links to local files are relative to it (see the module docstring). With `public`,
+    the page's `<title>` names the board title instead of the record id."""
+    return _Index(data, lang, manifest, record, archive, base, public).page()

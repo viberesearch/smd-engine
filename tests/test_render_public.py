@@ -11,6 +11,7 @@ from smd_engine.cli import main
 from smd_engine.records import load_record
 from smd_engine.render.frames import reading_frames
 from smd_engine.render.frames_page import render_frames_html
+from smd_engine.render.index import render_index
 from smd_engine.render.svg import render_svg
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -66,6 +67,13 @@ def test_without_public_render_and_frames_are_unchanged(tmp_path: Path) -> None:
     assert page.read_text(encoding="utf-8") == render_frames_html(
         reading_frames(data, "ru"), "ru"
     )
+
+
+def test_index_public_title_names_the_board_not_the_record_id() -> None:
+    data = load_record(BOARD)
+    page = render_index(data, BOARD, "ru", public=True)
+    assert f"<title>{TITLE}: указатель</title>" in page
+    assert "<title>pekarni-c2: указатель</title>" in render_index(data, BOARD, "ru")
 
 
 def test_render_public_refuses_a_format_that_draws_no_board(tmp_path: Path) -> None:
