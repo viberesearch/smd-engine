@@ -6,6 +6,7 @@ from __future__ import annotations
 from typing import Any
 
 from smd_engine.profile import profile_of
+from smd_engine.render.public import public_record
 from smd_engine.render.svg import render_svg
 from smd_engine.render.text import (
     LABELS,
@@ -83,7 +84,12 @@ def render_html(
 ) -> str:
     """The page; `screen` draws a different view of the record (the lighter
     screen) above the full tables; `public` gives the screen the header of the
-    public profile (`render_svg`)."""
+    public profile (`render_svg`), and the page's texts lose their record
+    addresses, answer codes and version labels and its cites name only their
+    sources (`public_record`)."""
+    if public:
+        data = public_record(data)
+        screen = public_record(screen) if screen is not None else None
     lab = LABELS[lang]
     profile = profile_of(data)
     rows_k = "".join(

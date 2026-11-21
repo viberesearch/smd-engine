@@ -95,7 +95,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--public",
         action="store_true",
         help="header for third parties (svg, html): title, version and date; "
-        "no case id, no record status; the record is not changed",
+        "no case id, no record status; no source addresses, answer codes or "
+        "version labels in the texts; the record is not changed",
     )
     r.add_argument("-o", "--output")
     r.set_defaults(func=cmd_render)
@@ -127,7 +128,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--public",
         action="store_true",
         help="header for third parties: title, version and date; no case id, "
-        "no record status; the record is not changed",
+        "no record status; no source addresses, answer codes or version labels "
+        "in the texts; the record is not changed",
     )
     fr.add_argument("-o", "--output")
     fr.set_defaults(func=cmd_frames)
@@ -231,6 +233,12 @@ def build_parser() -> argparse.ArgumentParser:
     g.add_argument("file")
     g.add_argument("--lang", choices=["ru", "en"], default="ru")
     g.add_argument("--sources", help="source manifest: titles for the source layer")
+    g.add_argument(
+        "--public",
+        action="store_true",
+        help="for third parties: no line, page or time address of a source, no "
+        "answer codes and no version labels in the texts; the record is not changed",
+    )
     g.add_argument("-o", "--output")
     g.set_defaults(func=cmd_graph)
 
@@ -263,7 +271,8 @@ def build_parser() -> argparse.ArgumentParser:
         "--public",
         action="store_true",
         help="as in frames, for the frames pages and the page; the index and the "
-        "graph keep their headers",
+        "graph keep their headers; no page shows a line, page or time address of "
+        "a source, an answer code or a version label",
     )
     pb.add_argument("--notes", help="Markdown texts per frame, as in frames")
     pb.add_argument("--archive", help="folder with source files, as in index")

@@ -21,6 +21,7 @@ from html import unescape
 from typing import Any
 
 from smd_engine.profile import Board, Profile, profile_of
+from smd_engine.render.public import public_record
 from smd_engine.render.layout import Box, Geometry, plan
 from smd_engine.render.text import (
     LABELS,
@@ -584,7 +585,11 @@ def render_svg(
     half. Placement is
     always computed on the whole record, so a subset keeps the positions it has
     on the full screen. `public` gives the header of the public profile: version
-    and date above the title, no case id and no record status."""
+    and date above the title, no case id and no record status, and draws the
+    texts without record addresses, answer codes and version labels
+    (`public_record`)."""
+    if public:
+        data = public_record(data)
     lab = LABELS[lang]
     profile = profile_of(data)
     geo, boxes = plan(data, 960)

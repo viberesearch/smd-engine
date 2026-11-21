@@ -19,6 +19,7 @@ from urllib.parse import quote
 from smd_engine.leverage import Leverage, leverage_order
 from smd_engine.profile import profile_of
 from smd_engine.validate.ai import ai_share
+from smd_engine.render.public import cite_sources, scrub
 from smd_engine.render.text import (
     LABELS,
     ai_text,
@@ -162,7 +163,15 @@ class _Index:
         return f"{esc(cite)} <small>{title}</small>"
 
     def _cites(self, items: list[str] | None) -> str:
-        return " · ".join(self._cite(c) for c in items or [])
+        """The cites of an item; with `public`, each source once and without
+        the line, page or time address."""
+        cites = cite_sources(items or []) if self.public else items or []
+        return " · ".join(self._cite(c) for c in cites)
+
+    def _e(self, text: str) -> str:
+        """A free text of the record, escaped; with `public`, without the record
+        addresses it carries."""
+        return esc(scrub(text) if self.public else text)
 
     def _refs(self, items: list[str | None] | None) -> str:
         return ", ".join(f'<a href="#{esc(x)}">{esc(x)}</a>' for x in items or [] if x)
@@ -171,20 +180,20 @@ class _Index:
         """Lives in, tempos, horizon and covers of an ontology record, under its
         object; empty when it has none of them."""
         lines = continuum_lines(o, self.lang)
-        return f"<br><small>{esc('; '.join(lines))}</small>" if lines else ""
+        return f"<br><small>{self._e('; '.join(lines))}</small>" if lines else ""
 
     def _hypothesis(self, h: dict[str, Any]) -> str:
         """Type, decision rule and observed count of a hypothesis, under its
         text; empty when it has none of them."""
         lines = field_lines(hypothesis_parts(h, self.lang), self.lang)
-        return f"<br><small>{esc('; '.join(lines))}</small>" if lines else ""
+        return f"<br><small>{self._e('; '.join(lines))}</small>" if lines else ""
 
     def _fields(self, x: dict[str, Any]) -> str:
         """Beer's systems, threshold, recovery time, the place a position takes,
         its stance, `ai` and `red_line`, under the element's label; empty when
         it has none."""
         lines = element_lines(x, self.lang)
-        return f"<br><small>{esc('; '.join(lines))}</small>" if lines else ""
+        return f"<br><small>{self._e('; '.join(lines))}</small>" if lines else ""
 
     def _reach(self, found: Leverage | None) -> str:
         """The score of an untested hypothesis, its parts as the tooltip."""
@@ -219,7 +228,7 @@ class _Index:
     def sections(self) -> list[tuple[str, str, list[str], list[list[str]]]]:
         d, lab, idx = self.data, self.lab, self.idx
         profile = profile_of(d)
-        anchor, refs, cites, e = self._anchor, self._refs, self._cites, esc
+        anchor, refs, cites, e = self._anchor, self._refs, self._cites, self._e
         qualifications = [
             [
                 anchor(q["id"]),
@@ -431,5 +440,7 @@ def render_index(
     linked to its file only when `archive` holds a file of that name; otherwise the
     cite is followed by the source title. With `base`, the folder the page goes to,
     links to local files are relative to it (see the module docstring). With `public`,
-    the page's `<title>` names the board title instead of the record id."""
+    the page's `<title>` names the board title instead of the record id, a cite
+    names only its source and the texts carry no record addresses (`render/public.py`).
+    """
     return _Index(data, lang, manifest, record, archive, base, public).page()

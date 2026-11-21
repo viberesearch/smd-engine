@@ -6,6 +6,8 @@ from __future__ import annotations
 import copy
 from typing import Any
 
+from smd_engine.validate.context import is_ai
+
 # Board lists a patch may add to, in the order of the board schema.
 ADDABLE = (
     "boards",
@@ -52,6 +54,13 @@ RELATION_KEY = ("from", "to", "kind")
 RELATION_FIELDS = ("carries", "label", "voice", "cites")
 
 
+# A `set` entry for a sign-off names it by its current values under `signoff`
+# (sign-offs have no id); the other keys are the fields it sets. The function,
+# the target and the date are the decision itself and are not changed.
+SIGNOFF_KEY = ("function", "target", "date", "by")
+SIGNOFF_FIELDS = ("by", "note", "cites")
+
+
 class PatchError(ValueError):
     """The patch does not fit the board: a wrong board or an unknown id."""
 
@@ -64,7 +73,8 @@ def apply_patch(board: dict[str, Any], patch: dict[str, Any]) -> dict[str, Any]:
     has one, and appends the patch id to `applied`.
     `set` and `remove` address a transition by its number `n` as it is after
     `add`, before this patch renumbers; `set` also addresses a relation by its
-    `from`, `to` and `kind`. Raises PatchError for a patch made for
+    `from`, `to` and `kind`, and a sign-off by its current values under
+    `signoff`. Raises PatchError for a patch made for
     another board or naming an unknown id or transition number, and ValueError
     for a patch that was already applied.
     """
@@ -241,11 +251,75 @@ def _set_relation(board: dict[str, Any], change: dict[str, Any]) -> None:
             rel[field] = copy.deepcopy(change[field])
 
 
+def _signoff(board: dict[str, Any], key: dict[str, Any]) -> dict[str, Any]:
+    """The one sign-off whose `function`, `target`, `date` and `by` equal those
+    given (and whose note is `match_note`, when given); PatchError naming the
+    candidates when none or several fit."""
+    named = {k: key[k] for k in SIGNOFF_KEY if k in key}
+    wanted = ", ".join(f"{k} {v}" for k, v in named.items())
+    hits = [
+        s
+        for s in board.get("signoffs", [])
+        if all(str(s.get(k, "")) == str(v) for k, v in named.items())
+    ]
+    if "match_note" in key:
+        hits = [s for s in hits if s.get("note", "") == key["match_note"]]
+        wanted += " with that note"
+    if len(hits) == 1:
+        found: dict[str, Any] = hits[0]
+        return found
+    if not hits:
+        raise PatchError(f"set: no sign-off with {wanted}")
+    listed = "; ".join(
+        " ".join(str(s[k]) for k in SIGNOFF_KEY if s.get(k)) for s in hits
+    )
+    raise PatchError(
+        f"set: {len(hits)} sign-offs with {wanted} fit: {listed}; name one by "
+        "`target`, `date`, `by` or `match_note`"
+    )
+
+
+def _set_signoff(board: dict[str, Any], change: dict[str, Any]) -> None:
+    """Set `by`, `note` or `cites` of the sign-off the entry names; a field
+    already there is replaced in place, a new one is added at the end; null
+    deletes `note` or `cites`. `by` stays a human: an AI voice or an empty
+    value is refused, and a sign-off is never deleted."""
+    extra = set(change) - {"signoff"} - set(SIGNOFF_FIELDS)
+    if extra:
+        raise PatchError(
+            f"set: a sign-off entry takes {', '.join(SIGNOFF_FIELDS)}, not "
+            + ", ".join(sorted(extra))
+        )
+    if not set(change) & set(SIGNOFF_FIELDS):
+        raise PatchError("set: a sign-off entry sets by, note or cites")
+    if "by" in change and (
+        not isinstance(change["by"], str) or not change["by"].strip()
+    ):
+        raise PatchError("set: a sign-off keeps a `by`; it is not deleted")
+    if "by" in change and is_ai(change["by"]):
+        raise PatchError(f"set: a sign-off is a human point, not '{change['by']}'")
+    item = _signoff(board, change["signoff"])
+    for field in SIGNOFF_FIELDS:
+        if field not in change:
+            continue
+        if change[field] is None:
+            item.pop(field, None)
+        else:
+            item[field] = copy.deepcopy(change[field])
+
+
 def _set(board: dict[str, Any], change: dict[str, Any]) -> None:
     """Merge the change into its item, the record of an id, the transition
     numbered `n` or the relation named by `from`, `to` and `kind`: a mapping
     merges into a mapping one level deep, key by key; null deletes a field or a
     key; lists and scalars replace."""
+    if "signoff" in change:
+        if "id" in change or "n" in change or any(k in change for k in RELATION_KEY):
+            raise PatchError(
+                "set: a sign-off entry names the sign-off under `signoff` only"
+            )
+        _set_signoff(board, change)
+        return
     if "id" in change and all(k in change for k in RELATION_KEY):
         raise PatchError(
             f"set: an entry names an id ('{change['id']}') or a relation by "
@@ -255,7 +329,9 @@ def _set(board: dict[str, Any], change: dict[str, Any]) -> None:
         if all(k in change for k in RELATION_KEY):
             _set_relation(board, change)
             return
-        raise PatchError("set: an entry names an id, a transition n, or a relation")
+        raise PatchError(
+            "set: an entry names an id, a transition n, a relation or a sign-off"
+        )
     if "id" in change:
         item = _find(board, change["id"])
         if item is None:

@@ -16,6 +16,7 @@ from smd_engine.profile import Profile, profile_of
 from smd_engine.render import asset_text
 from smd_engine.render.graph_ui import UI
 from smd_engine.render.layout import plan, region_of
+from smd_engine.render.public import cite_sources, scrub, scrub_all
 from smd_engine.render.text import (
     LABELS,
     continuum_parts,
@@ -130,6 +131,17 @@ def _source_id(cite: str) -> str:
     return cite.split("#", 1)[0]
 
 
+def _public_node(node: dict[str, Any]) -> dict[str, Any]:
+    """The node without record addresses: its cites name only their sources,
+    its texts (label, short label, note, fillers, extra fields, detail table)
+    are scrubbed; ids, positions and the URL stay as they are."""
+    out = dict(node, cites=cite_sources(node["cites"]))
+    for key in ("label", "short", "note", "fillers", "extra", "detail"):
+        if out.get(key):
+            out[key] = scrub_all(out[key])
+    return out
+
+
 def _spread(i: int, scale: float = 26.0) -> tuple[float, float]:
     """A deterministic offset so that records sharing a centre do not overlap."""
     angle = i * 2.399963  # golden angle
@@ -146,9 +158,16 @@ def _words(values: dict[str, tuple[str, str]], lang: str) -> dict[str, str]:
 
 
 def graph_model(
-    data: dict[str, Any], lang: str = "ru", manifest: dict[str, Any] | None = None
+    data: dict[str, Any],
+    lang: str = "ru",
+    manifest: dict[str, Any] | None = None,
+    public: bool = False,
 ) -> dict[str, Any]:
-    """Nodes with 3D positions and typed edges for a board set."""
+    """Nodes with 3D positions and typed edges for a board set. With `public`,
+    no record address is left: a node's cites name only their sources, a cites
+    link has no label, and the texts (notes of the items and of the sources,
+    labels of relations and transitions) lose the addresses they carry
+    (`render/public.py`); the sources stay."""
     profile = profile_of(data)
     plane_z = planes(profile)
     boards = [b.id for b in reversed(profile.boards)]
@@ -366,8 +385,14 @@ def graph_model(
             addresses = sorted(
                 {c for c in known[who_id]["cites"] if _source_id(c) == sid}
             )
-            edge(who_id, f"src:{sid}", "cites", ", ".join(addresses))
+            edge(who_id, f"src:{sid}", "cites", "" if public else ", ".join(addresses))
 
+    if public:
+        nodes = [_public_node(node) for node in nodes]
+        # relation and transition labels, and the word of what a flow carries
+        edges = [
+            {k: scrub(v) if k in ("l", "c") else v for k, v in e.items()} for e in edges
+        ]
     present = {node["id"] for node in nodes}
     edges = [e for e in edges if e["s"] in present and e["t"] in present]
     drawn = {e["k"] for e in edges}
@@ -397,10 +422,14 @@ def graph_model(
 
 
 def render_graph_html(
-    data: dict[str, Any], lang: str = "ru", manifest: dict[str, Any] | None = None
+    data: dict[str, Any],
+    lang: str = "ru",
+    manifest: dict[str, Any] | None = None,
+    public: bool = False,
 ) -> str:
-    """One self-contained page: no scripts or styles are loaded from outside."""
-    model = graph_model(data, lang, manifest)
+    """One self-contained page: no scripts or styles are loaded from outside.
+    `public` drops the record addresses (`graph_model`)."""
+    model = graph_model(data, lang, manifest, public)
     ui = UI[lang]
     payload = json.dumps(model, ensure_ascii=False).replace("</", "<\\/")
     ui_json = json.dumps(ui, ensure_ascii=False).replace("</", "<\\/")

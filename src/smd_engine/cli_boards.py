@@ -464,7 +464,7 @@ def cmd_graph(args: argparse.Namespace) -> int:
     if data is None:
         return 1
     manifest = _load_manifest(Path(args.sources)) if args.sources else None
-    text = render_graph_html(data, args.lang, manifest)
+    text = render_graph_html(data, args.lang, manifest, public=args.public)
     if args.output:
         Path(args.output).parent.mkdir(parents=True, exist_ok=True)
         Path(args.output).write_text(text, encoding="utf-8")

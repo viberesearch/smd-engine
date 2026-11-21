@@ -433,3 +433,80 @@ def test_apply_with_a_date_is_reproducible(tmp_path: Path) -> None:
     assert state["version"] == "0.2.1" and state["date"] == "2026-01-18"
     # The written board reads back and writes the same bytes.
     assert dump_record(load_record(first)) == first.read_text("utf-8")
+
+
+# A sign-off has no id: a `set` entry names it under `signoff` by its current
+# function, target, date and by.
+K2_SIGNOFF = {"function": "close_k", "target": "K2"}
+
+
+def test_set_a_signoff_changes_by_and_note(board2: dict[str, Any]) -> None:
+    new = apply_patch(
+        board2,
+        patch(
+            set=[
+                {"signoff": K2_SIGNOFF, "by": "organiser", "note": "kept"},
+                {
+                    "signoff": {"function": "accept_move", "date": "2026-01-17"},
+                    "by": "x",
+                },
+            ]
+        ),
+    )
+    first, second = new["signoffs"][0], new["signoffs"][1]
+    assert (first["by"], first["note"], first["target"]) == ("organiser", "kept", "K2")
+    assert list(first) == list(board2["signoffs"][0])  # fields stay where they are
+    assert second["by"] == "x" and second["target"] == "m-coop"
+    assert len(new["signoffs"]) == len(board2["signoffs"])
+    assert new["applied"][-1] == "bakeries-c2-9"
+    assert board2["signoffs"][0]["by"] == "group"  # the board itself is not changed
+    assert not errors(new)
+    # null deletes the note; the sign-off stays
+    gone = apply_patch(board2, patch(set=[{"signoff": K2_SIGNOFF, "note": None}]))
+    assert "note" not in gone["signoffs"][0] and gone["signoffs"][0]["by"] == "group"
+
+
+@pytest.mark.parametrize(
+    ("entry", "message"),
+    [
+        ({"signoff": K2_SIGNOFF, "by": "AI"}, "human point"),
+        ({"signoff": K2_SIGNOFF, "by": None}, "keeps a `by`"),
+        ({"signoff": K2_SIGNOFF, "target": "K3"}, "takes by, note, cites"),
+        (
+            {"signoff": {"function": "close_k", "target": "K9"}, "by": "x"},
+            "no sign-off",
+        ),
+        ({"signoff": {"function": "close_k", "by": "group"}, "note": "x"}, "fit"),
+        ({"signoff": {"function": "accept_result"}, "id": "H1", "by": "x"}, "only"),
+    ],
+)
+def test_set_a_signoff_is_refused_when_it_does_not_fit(
+    board2: dict[str, Any], entry: dict[str, Any], message: str
+) -> None:
+    board2["signoffs"].append(
+        {"function": "close_k", "target": "K3", "by": "group", "date": "2026-01-18"}
+    )
+    with pytest.raises(PatchError, match=message):
+        apply_patch(board2, patch(set=[entry]))
+
+
+def test_set_a_signoff_is_reproducible(tmp_path: Path) -> None:
+    board = str(EXAMPLE / "bakeries-c2.board.yaml")
+    changes = [
+        {"signoff": K2_SIGNOFF, "by": "organiser"},
+        {"signoff": {"function": "accept_thesis", "target": "T4"}, "note": "new note"},
+    ]
+    given = tmp_path / "signoffs.patch.yaml"
+    given.write_text(yaml.safe_dump(patch(set=changes), allow_unicode=True), "utf-8")
+    first, second = tmp_path / "1.board.yaml", tmp_path / "2.board.yaml"
+    assert main(["apply", board, str(given), "-o", str(first)]) == 0
+    assert main(["apply", board, str(given), "-o", str(second)]) == 0
+    assert first.read_bytes() == second.read_bytes()
+    text = first.read_text("utf-8")
+    assert "target: K2, by: organiser" in text and "note: new note}" in text
+    # A patch applies once.
+    assert main(["apply", str(first), str(given), "-o", str(second)]) == 1
+    # The schema refuses a sign-off entry that changes a field it does not take.
+    bad = patch(set=[{"signoff": K2_SIGNOFF, "function": "reopen_k"}])
+    given.write_text(yaml.safe_dump(bad), "utf-8")
+    assert main(["apply", board, str(given), "-o", str(tmp_path / "x.yaml")]) == 2

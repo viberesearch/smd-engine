@@ -205,7 +205,9 @@ def cmd_publish(args: argparse.Namespace) -> int:
             base=Path(args.out),
             public=args.public,
         ),
-        f"{name}_graph.html": render_graph_html(data, args.lang, manifest),
+        f"{name}_graph.html": render_graph_html(
+            data, args.lang, manifest, public=args.public
+        ),
         f"{name}.html": render_html(data, args.lang, screen=screen, public=args.public),
     }
     out = Path(args.out)

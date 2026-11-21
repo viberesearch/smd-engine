@@ -36,13 +36,14 @@
     },
     "set": {
       "type": "array",
-      "description": "fields merged into the record board, element, K, thesis, hypothesis or ontology record of that id, into the transition numbered n, or into the one relation named by from, to and kind; null deletes a field",
+      "description": "fields merged into the record board, element, K, thesis, hypothesis or ontology record of that id, into the transition numbered n, into the one relation named by from, to and kind, or into the one sign-off named under signoff; null deletes a field",
       "items": {
         "type": "object",
         "oneOf": [
           {"required": ["id"], "properties": {"id": {"$ref": "#/$defs/item_id"}}},
           {"required": ["n"], "properties": {"n": {"$ref": "#/$defs/n"}}},
-          {"$ref": "#/$defs/set_relation"}
+          {"$ref": "#/$defs/set_relation"},
+          {"$ref": "#/$defs/set_signoff"}
         ],
         "minProperties": 2
       }
@@ -92,6 +93,30 @@
         "carries": {"enum": ["money", "material", "product", "information", null]},
         "label": {"type": ["string", "null"]},
         "voice": {"type": ["string", "null"]},
+        "cites": {"anyOf": [{"$ref": "#/$defs/cites"}, {"type": "null"}]}
+      }
+    },
+    "set_signoff": {
+      "type": "object",
+      "description": "a sign-off named by its current function, target, date and by (exactly one must fit; match_note is the note it has now); sets by, note or cites; null deletes note or cites; by stays a human",
+      "required": ["signoff"],
+      "additionalProperties": false,
+      "anyOf": [{"required": ["by"]}, {"required": ["note"]}, {"required": ["cites"]}],
+      "properties": {
+        "signoff": {
+          "type": "object",
+          "required": ["function"],
+          "additionalProperties": false,
+          "properties": {
+            "function": {"type": "string", "minLength": 1},
+            "target": {"type": "string", "minLength": 1},
+            "date": {"type": "string", "format": "date"},
+            "by": {"type": "string", "minLength": 1},
+            "match_note": {"type": "string"}
+          }
+        },
+        "by": {"type": "string", "minLength": 1},
+        "note": {"type": ["string", "null"]},
         "cites": {"anyOf": [{"$ref": "#/$defs/cites"}, {"type": "null"}]}
       }
     },

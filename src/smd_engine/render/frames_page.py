@@ -11,6 +11,7 @@ from smd_engine.profile import Profile, profile_of
 from smd_engine.render import asset_text
 from smd_engine.render.frames import Frame
 from smd_engine.render.frames_text import STEPS
+from smd_engine.render.public import scrub, scrub_all
 from smd_engine.render.svg import DEFS, origin, render_svg
 from smd_engine.render.text import (
     LABELS,
@@ -94,9 +95,10 @@ def _map(f: Frame) -> str:
     )
 
 
-def _details(frames: list[Frame], lang: str) -> dict[str, Any]:
+def _details(frames: list[Frame], lang: str, public: bool = False) -> dict[str, Any]:
     """Per record: the full text of each element drawn and of each K, for the
-    panel that opens on a click."""
+    panel that opens on a click. With `public`, an element's cites are left out
+    and the texts lose the record addresses they carry (`render/public.py`)."""
     lab, st = LABELS[lang], STEPS[lang]
     out: dict[str, Any] = {}
     for f in frames:
@@ -125,7 +127,7 @@ def _details(frames: list[Frame], lang: str) -> dict[str, Any]:
             )
             for key, value in (
                 ("note", e.get("label_note")),
-                ("cites", ", ".join(e.get("cites", []))),
+                ("cites", "" if public else ", ".join(e.get("cites", []))),
                 ("folded", e.get("folded")),
                 ("fillers", ", ".join(e.get("fillers", []))),
                 # pace, the Beer fields, acts_as and stance, as on the page
@@ -141,7 +143,7 @@ def _details(frames: list[Frame], lang: str) -> dict[str, Any]:
                     d[key] = value
             known = d.setdefault("k", [])
             known += [k for k in k_of.get(e["id"], []) if k not in known]
-    return out
+    return scrub_all(out) if public else out
 
 
 def _switches(frames: list[Frame], lang: str) -> str:
@@ -171,21 +173,25 @@ def render_frames_html(
 ) -> str:
     """The page of the frames; `public` gives its title and each screen the
     header of the public profile: title, version and date, no case id and no
-    record status."""
+    record status, and its texts and screens no record addresses (`_details`,
+    `render_svg`)."""
     st = STEPS[lang]
     title = title_line(frames[-1].record, lang, public) if frames else ""
     sections = []
     for n, f in enumerate(frames, 1):
+        # with `public`, render_svg draws the texts without record addresses
         svg = render_svg(
             f.record, lang, f.show, f.focus, f.layers, f.board, public
         ).replace(DEFS, "")
         sections.append(
             f'<section id="{esc(f.id)}" data-record="{esc(f.record["id"])}"><h2>{_map(f)}'
             f"<span>{esc(f.title)} <small>{n} / {len(frames)}</small></span></h2>"
-            f'<div class="body">{svg}<div class="notes">{_md(f.text)}</div>'
+            f'<div class="body">{svg}<div class="notes">{_md(scrub(f.text) if public else f.text)}</div>'
             "</div></section>"
         )
-    data = json.dumps(_details(frames, lang), ensure_ascii=False).replace("</", "<\\/")
+    data = json.dumps(_details(frames, lang, public), ensure_ascii=False).replace(
+        "</", "<\\/"
+    )
     return (
         f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
