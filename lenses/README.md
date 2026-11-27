@@ -37,7 +37,7 @@ Elements, theses, hypotheses and ontology records carry `lens: <id>`; `smd compa
 
 | Lens | Route | Source | What it asks |
 |---|---|---|---|
-| `khaprov-levels` | smd | Khaprov, lecture | at which of seven levels of management complexity a problem is decided; the three kinds of complexity; the diagonal of the levels and the six tiers of a business, and their paces (AI draft) |
+| `khaprov-levels` | smd | Khaprov, lecture and podcast | at which of seven levels of management complexity a problem is decided, by which two equal things collide in it (the level above them settles it); the three kinds of complexity; the diagonal of the levels and the six tiers of a business, and their paces (AI draft) |
 | `khaprov-ontology` | smd | Khaprov, lecture and podcast; GP1981 | three scales; the ontology test; managing not-knowing; the space-time continuum: what the system fits into, its tempos and horizon, objects bought into an old picture, a platform's layer |
 | `schukin-boundaries` | smd | Schukin, written talk | five grounds of a cut between functions; four families of change; capability probes |
 | `schukin-interface-tax` | smd | Schukin, written talk | the function of each human touchpoint; achievement and balancing metrics; the engine's own sign-offs |
@@ -61,7 +61,7 @@ Rows are procedure and step. "Q" is the question number in the lens file. Where 
 | `visionary-tract` | 5 View of oneself (rescale) | `khaprov-ontology` | Q1-Q4 | The three scales are the grain options of the move |
 | `visionary-tract` | after 6, before the hand-over | `scamper-check` | all | Looks for candidates the four-move pass missed |
 | `visionary-tract` | 10 Hand over | `schukin-interface-tax` | Q11 | As above |
-| `positional-construction` | 2 Positional set | `khaprov-levels` | Q1-Q3, Q10-Q12 | Asks whether a position acts at the level its task needs, and whether the missing one is a gap or missing knowledge; on the diagonal (AI draft), whether a tier's change is decided at its level |
+| `positional-construction` | 2 Positional set | `khaprov-levels` | Q1-Q3, Q10-Q13 | Asks whether a position acts at the level its task needs, and whether the missing one is a gap or missing knowledge; who settles collisions between equals (Q13); on the diagonal (AI draft), whether a tier's change is decided at its level |
 | `positional-construction` | 2 Positional set, 4 Representations | `three-positions` | Q1, Q2, Q5, Q6 | A position that draws the structure it works inside draws a condition, not an object (GP-Guide11 ¶36); `stance` on the positions |
 | `positional-construction` | 2 Positional set | `beer-viable-system` | Q1, Q7 | On `management-four-boards`: which of Beer's systems 1-5 each post and position fills (`vsm_system`), and where system 5 really sits |
 | `positional-construction` | 3 The construction | `design-chain` | Q1-Q5, Q9 | The `flow` relations label what passes, from whom, to whom; the chain asks what stays behind |

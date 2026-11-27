@@ -2,6 +2,12 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.14 - 2026-11-27
+
+The lens `khaprov-levels` takes a rule for placing a question at a level. No code changed, only lens text: schema 0.3 and every record, patch, pack and ledger of 0.7.13 load as before, and outputs differ only where they show the text of this lens.
+
+- Lens `khaprov-levels` 0.2.4 -> 0.3.0: Khaprov's published podcast with Yuri Kornilov (https://t.me/sergeykhaprov) is a second source, marked "(podcast)" where used. The transitions paragraph states his rule that a contradiction between two equal things is settled one level above them (two projects by a programme, two programmes by a strategy, two strategies by a policy, two options that fit strategy and policy by culture), with the public posts and times. New question 13 asks which two equal things collide in a question, places the question at the level above them, and asks who in the case settles such collisions; it has an output slot (a `note` on `s`, or a `gap` on `od` when nobody settles them) and a line under "When to use". The table gives the podcast definitions and uncertainty shares of levels 3, 5 and 6; the limits say that the rule is untested for agreement between coders, that the top level has nothing above it, and that the diagonal was not redrawn against the new definitions. `lenses/README.md` updates the selection rows (Q10-Q13 for positional construction).
+
 ## 0.7.13 - 2026-11-21
 
 Public pages no longer show where in a source a cite points, nor the codes of decision answers and the board version labels in their texts, and a patch may change a sign-off. Schema 0.3 and every record, patch, pack and ledger of 0.7.12 load as before; without `--public` every command writes byte for byte what 0.7.12 wrote.
