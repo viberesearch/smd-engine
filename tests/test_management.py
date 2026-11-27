@@ -180,6 +180,26 @@ def test_manage_without_knowledge(oru: dict[str, Any]) -> None:
     assert hints(oru, "p-organiser") == []
 
 
+def test_forecast_in_oru_work(oru: dict[str, Any]) -> None:
+    """The ideal is set from a forecast (GP-T5 p. 271), and a forecast is never
+    used outside ОРУ work (p. 270)."""
+    drop(oru, lambda r: {r["from"], r["to"]} == {"ideal", "forecast"})
+    assert hints(oru, "ideal") == [
+        "ideal: ideal state with no forecast linked to it: for G.P. «Задание "
+        "идеала производится в тех случаях, когда я могу составить примерный "
+        "прогноз»; the ideal answers what does not suit us in the forecast state "
+        "of the object (GP-T5 p. 271)"
+    ]
+    assert hints(oru, "forecast") == [
+        "forecast: forecast linked to no ideal state: for G.P. «прогноз как таковой "
+        "никогда не может применяться сам по себе, вне контекста "
+        "оргуправленческой работы» (GP-T5 p. 270); used in place of that work it "
+        "substitutes scientistic principles for those of ОРУ (p. 251)"
+    ]
+    rels(oru).append({"from": "forecast", "to": "ideal", "kind": "refers"})
+    assert hints(oru, "ideal") == hints(oru, "forecast") == []
+
+
 def test_leads_outside_organisation(oru: dict[str, Any]) -> None:
     rels(oru).append({"from": "p-owner", "to": "post-shift", "kind": "belongs"})
     assert hints(oru, "relation p-owner->post-shift") == [

@@ -7,10 +7,14 @@ home of a kind, not by id: the upper system is where `ideal_state` lives, the
 managed system where `monosystem` lives.
 
 Sources: GP-T5 (т. 5, lectures of 1988) wins over GP-T4 / GP-Guide (1981) and
-GP1975a where they disagree. The 1981 hint `manage-without-forecast`
-(GP-Guide5 ¶7, «Управлять без прогноза в принципе невозможно») is replaced by
-`manage-without-knowledge`: in 1988 forecasting is «форма подмены принципов
-оргуправленческой работы сциентистскими принципами» (GP-T5 p. 251).
+GP1975a where they disagree. On forecasting they agree: the 1981 «Управлять
+без прогноза в принципе невозможно» (GP-Guide5 ¶7) stands in 1988 as a step of
+ОРУ work, «никогда не может применяться сам по себе, вне контекста
+оргуправленческой работы» (GP-T5 p. 270), the step the ideal is set from
+(p. 271). What p. 251 rejects is a forecast in place of that work («форма
+подмены принципов оргуправленческой работы сциентистскими принципами»). So the
+hint `manage-without-knowledge` (p. 241) stays, and `forecast-in-oru-work`
+checks the forecast in 1988 words (pp. 270-271).
 
 The Beer layer of the profile adds three hints from Stafford
 Beer, «Мозг фирмы» (BEER1972, cited by chapter): `single-node-metasystem`,
@@ -38,6 +42,7 @@ KNOWLEDGE = {
     "knowledge_projective": "projective",
 }
 UPPER_KIND = "ideal_state"  # its home is the upper (ОРУ) system
+FORECAST = "forecast"  # extrapolation of the object's line (GP-T5 p. 269)
 MANAGED_KIND = "monosystem"  # its home is the managed polysystem
 MONO_RELATIONS = ("parasitic", "symbiotic", "mechanism_of")  # GP-T5 p. 208
 # Beer layer: systems 3, 4 and 5 (Приложение: systems 2-5 form the metasystem;
@@ -195,6 +200,39 @@ def hint_manage_without_knowledge(ctx: Ctx) -> list[Finding]:
                     "only when served by the organisation of knowledge, "
                     "retrospective and projective; without it «и организация, и "
                     "управление сводятся к руководству» (GP-T5 pp. 240-241)",
+                )
+            )
+    return out
+
+
+@hint("forecast-in-oru-work", kinds=(FORECAST, UPPER_KIND))
+def hint_forecast_in_oru_work(ctx: Ctx) -> list[Finding]:
+    """An ideal state with no forecast linked to it (GP-T5 p. 271), and a
+    forecast linked to no ideal state, used outside ОРУ work (p. 270)."""
+    out: list[Finding] = []
+    for e in ctx.by_id.values():
+        kinds = {_kind(ctx, i) for i in _linked(ctx, e["id"])}
+        if e["kind"] == UPPER_KIND and FORECAST not in kinds:
+            out.append(
+                Finding(
+                    "hint",
+                    e["id"],
+                    "ideal state with no forecast linked to it: for G.P. «Задание "
+                    "идеала производится в тех случаях, когда я могу составить "
+                    "примерный прогноз»; the ideal answers what does not suit us in "
+                    "the forecast state of the object (GP-T5 p. 271)",
+                )
+            )
+        elif e["kind"] == FORECAST and UPPER_KIND not in kinds:
+            out.append(
+                Finding(
+                    "hint",
+                    e["id"],
+                    "forecast linked to no ideal state: for G.P. «прогноз как "
+                    "таковой никогда не может применяться сам по себе, вне "
+                    "контекста оргуправленческой работы» (GP-T5 p. 270); used in "
+                    "place of that work it substitutes scientistic principles for "
+                    "those of ОРУ (p. 251)",
                 )
             )
     return out

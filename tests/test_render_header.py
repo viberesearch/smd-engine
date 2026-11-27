@@ -33,8 +33,12 @@ GOLDEN = {
     "two-boards-c1.board.yaml": "1687f3e55ac2e63f91b03c930c5a707f99697c68b2d02a1e50f1aaf5f7fe8dbf",
     "pekarni-c1.board.yaml": "43086b79107e0e94c02f1d27c8850dbc8dfa7634eae0a7aa9642f2288504e793",
     "pekarni-c2.board.yaml": "bbc93cef3d06a29077bb7ce7ca2fd45fff866bb63289c8deab9e63835032e9a4",
-    "pekarni-oru-c1.board.yaml": "86793becf2df423f0f34ab8f6346606de578a84bfd90cc2794e8445d1bd0e2b3",
-    "pekarnya-holding-c1.board.yaml": "5437822f65f1959ff0ea2f7d750992918718b8871a23f10447a8136a8a269603",
+    # restamped when the example took a forecast (hint forecast-in-oru-work);
+    # the example without it renders as before
+    "pekarni-oru-c1.board.yaml": "06a8c281a253a7098a006b3f939d73721993b29d4e6d54401699d027fefe03ef",
+    # restamped when the example took a forecast (hint forecast-in-oru-work);
+    # the example without it renders as before
+    "pekarnya-holding-c1.board.yaml": "8794cc284db7d0086cedb6a97744eff26022bc17149a763d55d640c888c4ff15",
     "spectra-coffee-c1.board.yaml": "d524cf735e204ec69dd6920674d7cd60d368ec0dc09095dd036234d2cb20dc57",
 }
 

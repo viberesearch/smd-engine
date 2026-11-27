@@ -557,8 +557,9 @@ def _fact_linked(ctx: Ctx, el_id: str) -> bool:
 
 @hint("ought-without-fact")
 def hint_ought_without_fact(ctx: Ctx) -> list[Finding]:
-    """GP-T5 (1988) drops the forecast of GP-Guide5 ¶7 (1981) as a scientistic
-    substitution (p. 251); the natural processes come first (p. 252)."""
+    """GP-T5 (1988): the natural processes come first and limit artificial
+    action (p. 252); a forecast used in place of ОРУ work is a scientistic
+    substitution (p. 251)."""
     return [
         Finding(
             "hint",

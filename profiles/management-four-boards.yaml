@@ -2,12 +2,17 @@
 # (ОРУ) on four boards, revised after GP-T5 lectures 4-6
 # (т. 5, 1988). Where G.P. texts of different periods disagree, the latest wins;
 # the earlier view is kept here as a note, not as a kind or hint:
-# - No forecast kind and no manage-without-forecast hint. GP-Guide5 ¶7 = GP-T4
-#   pp. 58-59 (1981): «Управлять без прогноза в принципе невозможно»; GP1975a
-#   p. 432 lists forecasting among the components of management. GP-T5 p. 251
-#   (1988): «прогнозирование в оргуправлении есть форма подмены принципов
-#   оргуправленческой работы сциентистскими принципами». In its place: the
-#   knowledge kinds and the hint manage-without-knowledge (p. 241).
+# - Forecasting: GP-Guide5 ¶7 = GP-T4 pp. 58-59 (1981): «Управлять без прогноза
+#   в принципе невозможно»; GP1975a p. 432 lists forecasting among the
+#   components of management. GP-T5 (1988) keeps the forecast as a step of ОРУ
+#   work and rejects only a forecast that replaces its principles: «прогноз как
+#   таковой никогда не может применяться сам по себе, вне контекста
+#   оргуправленческой работы» (p. 270); «Задание идеала производится в тех
+#   случаях, когда я могу составить примерный прогноз» (p. 271); a forecast
+#   used in place of ОРУ work is «форма подмены принципов оргуправленческой
+#   работы сциентистскими принципами» (p. 251). Hence the kind forecast and
+#   the hint forecast-in-oru-work (pp. 270-271), beside the knowledge kinds
+#   and the hint manage-without-knowledge (p. 241).
 # - work_process is «рабочий процесс», the object of управление (GP-T5 p. 244),
 #   not «технология, ход работ» as the руководитель's object (GP-Guide11 ¶33,
 #   1981); the subject of ОРУ is people's live activity and thinking (p. 223).
@@ -84,6 +89,9 @@ kinds:
   # ot: the system of ОРУ, served by the organisation of knowledge (GP-T5 pp. 239-241)
   - {id: knowledge_retro, label: {ru: ретроспективные знания, en: retrospective knowledge}, label_one: {ru: ретроспективное знание, en: retrospective knowledge}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
   - {id: knowledge_projective, label: {ru: прожективные знания, en: projective knowledge}, label_one: {ru: прожективное знание, en: projective knowledge}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
+  # a forecast: extrapolation of the object's line of development (GP-T5 p. 269);
+  # the ideal is set from it (p. 271)
+  - {id: forecast, label: {ru: прогнозы, en: forecasts}, label_one: {ru: прогноз, en: forecast}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
   - {id: ideal_state, label: {ru: идеальные состояния, en: ideal states}, label_one: {ru: идеальное состояние, en: ideal state}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: true}
   - {id: programme, label: {ru: программы, en: programmes}, label_one: {ru: программа, en: programme}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
   - {id: means, label: {ru: средства, en: means}, label_one: {ru: средство, en: means}, home: ot, needs_position: true, container: false, role: false, scheme: true, shape: box, skeleton: false}
@@ -201,6 +209,7 @@ hints:
   - lead-vs-manage
   - manage-via-organizedness
   - manage-without-knowledge
+  - forecast-in-oru-work
   - leads-outside-organisation
   - representation-fit
   - development-step
@@ -220,7 +229,7 @@ hints:
 compare_skip: [note]
 compare_groups:
   positions: [position, reflexive_position, place_for_others]
-  upper: [knowledge_retro, knowledge_projective, ideal_state, programme, means, functional_place, model, concept, algedonic_channel]
+  upper: [knowledge_retro, knowledge_projective, forecast, ideal_state, programme, means, functional_place, model, concept, algedonic_channel]
   processes: [function, cooperation, work_process]
   apparatus: [post, group, club]
   managed: [monosystem, mission, self_motion, trajectory, functional_structure, link_structure, morphology, material, fact]

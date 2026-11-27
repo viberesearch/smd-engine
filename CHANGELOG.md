@@ -2,6 +2,14 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.15 - 2026-11-27
+
+The profile `management-four-boards` takes a forecast. G.P.'s lectures of 1988 (GP-T5) keep forecasting as a step of the work of organisation and management: «прогноз как таковой никогда не может применяться сам по себе, вне контекста оргуправленческой работы» (p. 270), and the ideal is set from a forecast (p. 271); p. 251 rejects only a forecast used in place of that work. Earlier versions read p. 251 as dropping the forecast. Schema 0.3 and every record, patch, pack and ledger of 0.7.14 load as before; a board on this profile with an `ideal_state` now gets a hint when no forecast is linked to it, and renders as before.
+
+- Kind `forecast` (прогноз) on the upper board `ot`, before `ideal_state` in layout order and in the compare group `upper`.
+- Hint `forecast-in-oru-work` (`validate/management.py`, enabled in the profile): an `ideal_state` with no `forecast` linked to it by a relation (p. 271), and a `forecast` linked to no `ideal_state` (p. 270). `manage-without-knowledge` (p. 241) is unchanged. The profile note, the module docstrings of `management.py` and `hints.py`, `docs/checks.md` and `docs/profiles.md` now state the 1988 reading.
+- Examples `pekarni-oru-c1` and `pekarnya-holding-c1` each take a forecast linked to their retrospective knowledge and their ideal, so both validate with the findings they had. The pinned render digests of these two boards are restamped; without the forecast they render byte for byte as in 0.7.14. `tests/test_management.py` checks both findings and that linking a forecast clears them.
+
 ## 0.7.14 - 2026-11-27
 
 The lens `khaprov-levels` takes a rule for placing a question at a level. No code changed, only lens text: schema 0.3 and every record, patch, pack and ledger of 0.7.13 load as before, and outputs differ only where they show the text of this lens.

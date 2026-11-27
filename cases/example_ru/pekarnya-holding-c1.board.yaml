@@ -38,6 +38,8 @@ elements:
   # Система ОРУ: знание, идеал, программа, красные линии как алгедонические каналы
   - {id: k-retro, board: ot, kind: knowledge_retro,
      label: "журнал заказов и сбоев за три года", seen_from: p-map}
+  - {id: forecast, board: ot, kind: forecast,
+     label: "если владелец уйдёт без передачи, пекарня закроется", seen_from: p-map}
   - {id: ideal, board: ot, kind: ideal_state,
      label: "через три года после продажи пекарня печёт под своим именем", seen_from: p-map}
   - {id: prog, board: ot, kind: programme,
@@ -70,6 +72,8 @@ elements:
      short: "о муке и сроках заказов решает только владелец", seen_from: p-map,
      epistemic: unverified}
 relations:
+  - {from: k-retro, to: forecast, kind: refers, label: "продолжение тенденций"}
+  - {from: ideal, to: forecast, kind: refers, label: "что не устраивает в прогнозе"}
   - {from: p-owner, to: post-owner, kind: belongs}
   - {from: p-owner, to: post-owner, kind: represents}
   - {from: p-holding, to: post-holding, kind: belongs}

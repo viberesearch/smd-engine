@@ -122,6 +122,7 @@ HINT_PROCEDURES = {
     "lead-vs-manage": "procedures/qualification-pass.md §3.3",
     "manage-via-organizedness": "procedures/qualification-pass.md §3.3",
     "manage-without-knowledge": "procedures/qualification-pass.md §3.3",
+    "forecast-in-oru-work": "procedures/qualification-pass.md §3.3",
     "leads-outside-organisation": "procedures/qualification-pass.md §3.3",
     "representation-fit": "procedures/positional-construction.md §4",
     "development-step": "procedures/qualification-pass.md §3.3",

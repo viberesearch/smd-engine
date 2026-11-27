@@ -483,7 +483,7 @@ wheels = [
 
 [[package]]
 name = "smd-engine"
-version = "0.7.14"
+version = "0.7.15"
 source = { editable = "." }
 dependencies = [
     { name = "jsonschema" },

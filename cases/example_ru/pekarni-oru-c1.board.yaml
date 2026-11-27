@@ -39,6 +39,9 @@ elements:
      label: "как пекарни работали три года: смены, потери, закупки", seen_from: p-organiser}
   - {id: k-proj, board: ot, kind: knowledge_projective,
      label: "варианты общего цеха: смены, логистика, доли", seen_from: p-organiser}
+  - {id: forecast, board: ot, kind: forecast,
+     label: "без перемен ночная смена дорожает, продажи падают",
+     seen_from: p-organiser}
   - {id: ideal, board: ot, kind: ideal_state, label: "пекарни получают тесто к 5 утра",
      seen_from: p-organiser, modality: ought}
   - {id: prog, board: ot, kind: programme, label: "пилот с двумя пекарнями, затем остальные",
@@ -104,6 +107,8 @@ relations:
   - {from: prog, to: mono-tech, kind: captures}
   - {from: k-retro, to: f-night, kind: knows}
   - {from: ideal, to: f-night, kind: refers, label: "из прошлого"}
+  - {from: k-retro, to: forecast, kind: refers, label: "продолжение тенденций"}
+  - {from: ideal, to: forecast, kind: refers, label: "что не устраивает в прогнозе"}
   - {from: tr-natural, to: tr-ought, kind: refers, label: "усилить"}
   - {from: mono-tech, to: mono-people, kind: mechanism_of}
   - {from: fn-mix, to: fn-proof, kind: flow}
