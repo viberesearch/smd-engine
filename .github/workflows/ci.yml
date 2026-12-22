@@ -28,57 +28,6 @@ jobs:
       - name: Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      # Python tooling - only if pyproject.toml exists
-      - name: Install uv
-        if: hashFiles('pyproject.toml') != ''
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-        with:
-          enable-cache: true
-          cache-dependency-glob: "uv.lock"
-          ignore-nothing-to-cache: true
-
-      - name: Set up Python
-        if: hashFiles('pyproject.toml') != ''
-        # No version: installs what .python-version names. Every Python repo
-        # carries the pin; without one, uv would take the newest release.
-        run: uv python install
-
-      - name: Install Dependencies
-        if: hashFiles('pyproject.toml') != ''
-        run: uv sync --all-extras --dev
-
-      - name: Lint (Black)
-        if: hashFiles('pyproject.toml') != ''
-        run: uv run black --check .
-
-      - name: Lint (Flake8)
-        if: hashFiles('pyproject.toml') != ''
-        run: uv run flake8 . --extend-exclude=.venv,venv,archive,ARCHIVE,node_modules --count --select=E9,F63,F7,F82 --show-source --statistics
-
-      - name: Type Check (MyPy)
-        if: hashFiles('pyproject.toml') != ''
-        run: |
-          # Check for Python files before running MyPy
-          if [ -d "src" ] && find src -name "*.py" -type f | grep -q .; then
-             uv run mypy src/ --ignore-missing-imports --exclude "archive|ARCHIVE"
-          elif find . -name "*.py" -type f -not -path "./.venv/*" -not -path "./venv/*" -not -path "./archive/*" -not -path "./ARCHIVE/*" -not -path "./node_modules/*" | grep -q .; then
-             uv run mypy . --ignore-missing-imports --exclude "tests|archive|ARCHIVE|.venv|venv|node_modules"
-          else
-             echo "No Python files found, skipping MyPy."
-          fi
-
-      - name: Test (Pytest)
-        if: hashFiles('pyproject.toml') != ''
-        run: |
-          # Skip if tests require local environment (marker file)
-          if [ -f ".ci-skip-tests" ]; then
-            echo "Tests skipped (.ci-skip-tests marker found)"
-          elif [ -d "tests" ] || [ -f "pytest.ini" ]; then
-            uv run pytest
-          else
-            echo "No tests found, skipping."
-          fi
-
       # Trivy binary from its GitHub release, checked against the release's checksum
       # file. setup-trivy (inside trivy-action) downloads the tarball from
       # get.trivy.dev, which is NXDOMAIN since 2026-11-03 (aquasecurity/trivy#11537,
@@ -103,7 +52,9 @@ jobs:
           echo "$dir" >> "$GITHUB_PATH"
           "$dir/trivy" --version
 
-      # Security scan - runs for ALL project types
+      # Security scan - runs for ALL project types, before any dependency is installed:
+      # it reads the repository and its lockfiles, not the files of third-party packages
+      # in .venv (an example in a package's docstring was reported as a leaked key).
       - name: Security (Trivy)
         # Pinned by commit SHA (trivy-action tags were force-pushed in March 2026).
         # skip-setup-trivy: the binary comes from the step above. cache: 'false'
@@ -119,25 +70,137 @@ jobs:
           vuln-type: 'os,library'
           severity: 'CRITICAL,HIGH'
           cache: 'false'
+        env:
+          # Development dependencies too (npm, yarn, pnpm v9, uv): build tools run on the
+          # Macs and in CI, and Dependabot alerts on them.
+          TRIVY_INCLUDE_DEV_DEPS: 'true'
 
-      # Node tooling - only if package-lock.json exists. After Trivy, so the scan sees
-      # the repository, not node_modules or the build output. Node 22 matches the
-      # deploy workflows. The build is `npm run ci:build` when the repo defines it (a
-      # build that needs no secrets), else the `npm run build` a deploy runs, so a
-      # dependency PR that breaks the site fails here instead of in the deploy.
+      # Trivy reads lockfiles, not package.json: a package.json with no lockfile beside
+      # it has dependencies nobody scans. Warn, so the run page shows it.
+      - name: Unscanned package.json
+        run: |
+          find . -name package.json -not -path '*/node_modules/*' -not -path './.git/*' \
+            -not -path './.venv/*' -not -path './venv/*' | while read -r p; do
+            d=$(dirname "$p")
+            for lock in package-lock.json pnpm-lock.yaml yarn.lock bun.lock npm-shrinkwrap.json; do
+              [ -f "$d/$lock" ] && continue 2
+            done
+            echo "::warning file=${p#./}::no lockfile beside ${p#./}, so Trivy cannot scan its dependencies"
+          done
+
+      # Python tooling - only if pyproject.toml exists
+      - name: Install uv
+        if: hashFiles('pyproject.toml') != ''
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          enable-cache: true
+          cache-dependency-glob: "uv.lock"
+          ignore-nothing-to-cache: true
+
+      - name: Set up Python
+        if: hashFiles('pyproject.toml') != ''
+        # No version: installs what .python-version names. Every Python repo
+        # carries the pin; without one, uv would take the newest release.
+        run: uv python install
+
+      - name: Install Dependencies
+        if: hashFiles('pyproject.toml') != ''
+        # --locked: a missing or outdated uv.lock fails here. Trivy above scanned that file, so
+        # what gets installed must be what was scanned.
+        run: uv sync --locked --all-extras --dev
+
+      - name: Lint (Black)
+        if: hashFiles('pyproject.toml') != ''
+        run: uv run black --check .
+
+      - name: Lint (Flake8)
+        if: hashFiles('pyproject.toml') != ''
+        # A command-line --extend-exclude replaces the config's own extend-exclude, so a
+        # committed flake8 config's list (first of setup.cfg, tox.ini, .flake8 with a
+        # [flake8] section, as flake8 picks it) is appended to the fleet list.
+        run: |
+          FLAKE8_EXCLUDE=".venv,venv,archive,ARCHIVE,node_modules"
+          REPO_EXTEND_EXCLUDE=$(uv run python -c '
+          import configparser
+          import re
+          for name in ("setup.cfg", "tox.ini", ".flake8"):
+              cp = configparser.RawConfigParser()
+              try:
+                  cp.read(name, encoding="utf-8")
+              except (configparser.Error, UnicodeDecodeError):
+                  continue
+              if cp.has_section("flake8"):
+                  raw = cp.get("flake8", "extend-exclude", fallback=None)
+                  if raw is None:
+                      raw = cp.get("flake8", "extend_exclude", fallback="")
+                  print(",".join(p for p in re.split(r"[,\s]+", raw) if p))
+                  break
+          ' 2>/dev/null || true)
+          if [ -n "$REPO_EXTEND_EXCLUDE" ]; then
+            FLAKE8_EXCLUDE="$FLAKE8_EXCLUDE,$REPO_EXTEND_EXCLUDE"
+          fi
+          echo "flake8 --extend-exclude=$FLAKE8_EXCLUDE"
+          uv run flake8 . --extend-exclude="$FLAKE8_EXCLUDE" --count --select=E9,F63,F7,F82 --show-source --statistics
+
+      - name: Type Check (MyPy)
+        if: hashFiles('pyproject.toml') != ''
+        run: |
+          # Check for Python files before running MyPy
+          if [ -f ".ci-skip-mypy" ]; then
+             echo "MyPy skipped (.ci-skip-mypy marker found)"
+          elif [ -d "src" ] && find src -name "*.py" -type f | grep -q .; then
+             uv run mypy src/ --ignore-missing-imports --exclude "archive|ARCHIVE"
+          elif find . -name "*.py" -type f -not -path "./.venv/*" -not -path "./venv/*" -not -path "./archive/*" -not -path "./ARCHIVE/*" -not -path "./node_modules/*" | grep -q .; then
+             uv run mypy . --ignore-missing-imports --exclude "tests|archive|ARCHIVE|.venv|venv|node_modules"
+          else
+             echo "No Python files found, skipping MyPy."
+          fi
+
+      - name: Test (Pytest)
+        if: hashFiles('pyproject.toml') != ''
+        run: |
+          # Skip if tests require local environment (marker file)
+          if [ -f ".ci-skip-tests" ]; then
+            echo "Tests skipped (.ci-skip-tests marker found)"
+          elif [ -d "tests" ] || [ -f "pytest.ini" ]; then
+            uv run pytest
+          else
+            echo "No tests found, skipping."
+          fi
+
+      # Node tooling - only if package-lock.json exists, at the root or in the directory
+      # the repository variable FLEET_NODE_DIR names (securedoc: app). After Trivy, so
+      # the scan sees the repository, not node_modules or the build output. Node 22
+      # matches the deploy workflows. The build is `npm run ci:build` when the project
+      # defines it (a build that needs no secrets), else the `npm run build` a deploy
+      # runs, so a dependency PR that breaks the site fails here instead of in the deploy.
+      - name: Locate Node project
+        id: node
+        env:
+          NODE_DIR: ${{ vars.FLEET_NODE_DIR || '.' }}
+        run: |
+          if [ -f "$NODE_DIR/package-lock.json" ]; then
+            echo "dir=$NODE_DIR" >> "$GITHUB_OUTPUT"
+          elif [ "$NODE_DIR" != . ]; then
+            echo "::warning::FLEET_NODE_DIR is '$NODE_DIR', which has no package-lock.json; Node steps skipped"
+          fi
+
       - name: Set up Node
-        if: hashFiles('package-lock.json') != ''
+        if: steps.node.outputs.dir != ''
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: ${{ steps.node.outputs.dir }}/package-lock.json
 
       - name: Install Node Dependencies
-        if: hashFiles('package-lock.json') != ''
+        if: steps.node.outputs.dir != ''
+        working-directory: ${{ steps.node.outputs.dir }}
         run: npm ci
 
       - name: Build (Node)
-        if: hashFiles('package-lock.json') != ''
+        if: steps.node.outputs.dir != ''
+        working-directory: ${{ steps.node.outputs.dir }}
         run: |
           # Last resort when no secret-free build exists (marker file)
           if [ -f ".ci-skip-build" ]; then

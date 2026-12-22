@@ -2,6 +2,12 @@
 
 Dates are those of the tag. All tags v0.2.1 to v0.3.5 were made on 2026-10-29. The version in `pyproject.toml` stayed at 0.2.0 through v0.2.4 and at 0.3.0 from v0.3.0 to v0.3.5; 0.3.6 is the first release whose package version equals its tag.
 
+## 0.7.16 - 2026-12-22
+
+Only the repository's own checks change. The package code, schema 0.3, profiles, procedures and lenses are those of 0.7.15; every record, patch, pack and ledger loads as before, and every command writes byte for byte what 0.7.15 wrote.
+
+- `.github/workflows/ci.yml`: the Trivy scan runs before any dependency is installed and also covers development dependencies; dependencies are installed with `uv sync --locked`, so a missing or outdated `uv.lock` fails the job; Flake8 keeps the repository's own `extend-exclude`; `setup-uv` is v10.4.0.
+
 ## 0.7.15 - 2026-11-27
 
 The profile `management-four-boards` takes a forecast. G.P.'s lectures of 1988 (GP-T5) keep forecasting as a step of the work of organisation and management: «прогноз как таковой никогда не может применяться сам по себе, вне контекста оргуправленческой работы» (p. 270), and the ideal is set from a forecast (p. 271); p. 251 rejects only a forecast used in place of that work. Earlier versions read p. 251 as dropping the forecast. Schema 0.3 and every record, patch, pack and ledger of 0.7.14 load as before; a board on this profile with an `ideal_state` now gets a hint when no forecast is linked to it, and renders as before.
